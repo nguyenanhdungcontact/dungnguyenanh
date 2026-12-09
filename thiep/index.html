@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Trân trọng mời bạn đến dự Tiệc Báo Hỉ của Anh Dũng & Kiều Linh, 16.01.2027 tại Maison De Charme, Quận 7.">
+<meta name="description" content="Thiệp mời cưới của Anh Dũng & Kiều Linh: lễ cưới ở Bình Định 26–27.12.2026 và Tiệc Báo Hỉ tại Maison De Charme, Sài Gòn, 16.01.2027.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Anh Dũng & Kiều Linh · Thiệp mời cưới">
-<meta property="og:description" content="Tiệc Báo Hỉ · 16.01.2027 · Maison De Charme, Quận 7, TP.HCM">
-<meta property="og:image" content="https://wedding.dungnguyenanh.com/og.jpg">
+<meta property="og:description" content="Chạm để mở thiệp · Bình Định 26–27.12.2026 · Sài Gòn 16.01.2027">
+<meta property="og:image" content="https://thiep.dungnguyenanh.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2E4057">
-<title>Thiệp Cưới Phong Bì</title>
+<title>Anh Dũng &amp; Kiều Linh · Thiệp mời cưới</title>
 <meta name="claude:search" content="Thiệp cưới online dạng phong bì giấy buộc nơ: chạm để mở ra tấm thiệp dài có tên khách mời, ảnh cưới vẽ màu, đếm ngược, lịch các buổi tiệc với nút chỉ đường và thêm vào Google Calendar, album ảnh, form xác nhận tham dự và hộp mừng cưới. Có bản tiếng Việt, tiếng Anh và bản mời về quê.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -370,7 +372,7 @@ input:focus,select:focus,textarea:focus{border-bottom-color:var(--ink)}
   <div class="txt">
     <div class="eyebrow rv" data-en="Our story">Chuyện của chúng mình</div>
     <h2 class="rv d1" data-en="Where the wind meets">Nơi gió ngàn gặp nhau</h2>
-    <p class="serif rv d2" style="font-size:19px;line-height:1.6" data-en="We met, we laughed, and somewhere between windswept hills and golden pine forests, we chose each other. Now we're writing the next chapter, and we would love for you to be part of it.">Mình gặp nhau, cười với nhau, rồi ở đâu đó giữa những ngọn đồi lộng gió và rừng thông chiều vàng, mình chọn nhau. Chương tiếp theo bắt đầu từ đây, và thật vui nếu có bạn cùng chứng kiến.</p>
+    <p class="serif rv d2" id="s-txt" style="font-size:19px;line-height:1.6" data-en="We met, we laughed, and somewhere between windswept hills and golden pine forests, we chose each other. Now we're writing the next chapter, and we would love for you to be part of it.">Mình gặp nhau, cười với nhau, rồi ở đâu đó giữa những ngọn đồi lộng gió và rừng thông chiều vàng, mình chọn nhau. Chương tiếp theo bắt đầu từ đây, và thật vui nếu có bạn cùng chứng kiến.</p>
     <div class="sig rv d3"><span id="sig"></span></div>
   </div>
   <div class="clouds"></div>
@@ -384,8 +386,8 @@ input:focus,select:focus,textarea:focus{border-bottom-color:var(--ink)}
   <h2 class="rv d1" data-en="Join us">Rất mong được đón tiếp</h2>
   <div class="ornate rv d2" id="events"></div>
   <div id="extra" hidden>
-    <div class="extra-h rv">Nếu bạn về quê được</div>
-    <p class="extra-note rv">Không bắt buộc đâu nhé. Bạn nào sắp xếp được thì về Bình Định chơi với tụi mình, ở quê vui lắm!</p>
+    <div class="extra-h rv" id="x-h">Nếu bạn về quê được</div>
+    <p class="extra-note rv" id="x-note">Không bắt buộc đâu nhé. Bạn nào sắp xếp được thì về Bình Định chơi với tụi mình, ở quê vui lắm!</p>
     <div class="ornate rv" id="events-extra"></div>
   </div>
 </section>
@@ -410,8 +412,8 @@ input:focus,select:focus,textarea:focus{border-bottom-color:var(--ink)}
 <!-- RSVP -->
 <section class="center" id="rsvp">
   <div class="eyebrow rv" data-en="RSVP">Xác nhận tham dự</div>
-  <h2 class="rv d1" data-en="Will you come?">Bạn sẽ đến chứ?</h2>
-  <p class="muted rv d2" style="font-size:14px" data-en="Let us know below so we can save you a seat.">Cho chúng mình biết để giữ chỗ cho bạn nhé.</p>
+  <h2 class="rv d1" id="r-h" data-en="Will you come?">Bạn sẽ đến chứ?</h2>
+  <p class="muted rv d2" id="r-sub" style="font-size:14px" data-en="Let us know below so we can save you a seat.">Cho chúng mình biết để giữ chỗ cho bạn nhé.</p>
   <form id="rsvp-form" novalidate>
     <label><span data-en="Your name">Tên của bạn</span><input name="name" autocomplete="name" placeholder="Ví dụ: Minh Anh" data-en-ph="e.g. Alex"></label>
     <div class="picks-title" data-en="I will attend">Bạn sẽ đến dự</div>
@@ -424,7 +426,7 @@ input:focus,select:focus,textarea:focus{border-bottom-color:var(--ink)}
   <div class="result" id="rsvp-result" hidden>
     <p class="sent" id="rsvp-sent" hidden data-en="Thank you! We've received your RSVP.">Cảm ơn bạn! Chúng mình đã nhận được phản hồi.</p>
     <div id="rsvp-fail" hidden>
-      <p class="muted" style="font-size:14px" data-en="Your message has been copied. Tap below to open Zalo, paste it and send it to us. Thank you!">Lời nhắn đã được sao chép. Bạn bấm nút dưới để mở Zalo, dán và gửi cho tụi mình nhé!</p>
+      <p class="muted" id="r-fail" style="font-size:14px" data-en="Your message has been copied. Tap below to open Zalo, paste it and send it to us. Thank you!">Lời nhắn đã được sao chép. Bạn bấm nút dưới để mở Zalo, dán và gửi cho tụi mình nhé!</p>
       <div class="zl"><a class="btn solid" id="zl-g" target="_blank" rel="noopener" data-en="Zalo · Groom">Zalo chú rể</a><a class="btn solid" id="zl-b" target="_blank" rel="noopener" data-en="Zalo · Bride">Zalo cô dâu</a></div>
     </div>
     <div class="eyebrow" data-en="Your message">Lời nhắn của bạn</div>
@@ -441,15 +443,15 @@ input:focus,select:focus,textarea:focus{border-bottom-color:var(--ink)}
 <section class="center" style="padding-top:10px">
   <div class="eyebrow rv" data-en="Wedding gift">Hộp mừng cưới</div>
   <h2 class="rv d1" data-en="With love">Gửi chút yêu thương</h2>
-  <p class="muted rv d2" style="font-size:14px" data-en="Your presence is the greatest gift. If you would like to send a little something, our accounts are below.">Sự hiện diện của bạn là món quà quý nhất. Nếu ở xa không về kịp, bạn có thể gửi lời chúc qua đây.</p>
+  <p class="muted rv d2" id="g-sub" style="font-size:14px" data-en="Your presence is the greatest gift. If you would like to send a little something, our accounts are below.">Sự hiện diện của bạn là món quà quý nhất. Nếu không đến được, bạn vẫn có thể gửi lời chúc qua đây.</p>
   <div class="gifts" id="gifts"></div>
 </section>
 
 <!-- THANKS -->
 <footer class="thanks">
   <div class="txt">
-    <div class="big rv" data-en="Thank you">Cảm ơn bạn</div>
-    <p class="serif rv d1" style="font-size:19px;font-style:italic;margin-top:12px" data-en="for being part of our story.">vì đã là một phần trong câu chuyện của chúng mình.</p>
+    <div class="big rv" id="t-big" data-en="Thank you">Cảm ơn bạn</div>
+    <p class="serif rv d1" id="t-sub" style="font-size:19px;font-style:italic;margin-top:12px" data-en="for being part of our story.">vì đã là một phần trong câu chuyện của chúng mình.</p>
     <div class="eyebrow rv d2" id="sign"></div>
   </div>
   <img class="band" src="forest.webp" alt="Cô dâu chú rể trong rừng thông chiều vàng" width="1280" height="734">
@@ -471,12 +473,12 @@ const INFO = {
   rsvpEndpoint: "https://script.google.com/macros/s/AKfycby7UgUtVdCVtvFQjaRZEtyZ1VcqFWVDtdtv7sml2ofiNdaIhFElANa8B_LfyfK_OclIUA/exec",
   groomPhone: "0902 346 542", bridePhone: "0375 902 883",
   events: {
-    sg:      { tag: "Sài Gòn", name: "Tiệc Báo Hỉ", tagEn: "Saigon", nameEn: "Wedding Celebration", addrEn: "Tran Xuan Soan, District 7, Ho Chi Minh City", time: "17:30",
+    sg:      { tag: "Sài Gòn", name: "Tiệc Báo Hỉ", tagEn: "Saigon", nameEn: "Wedding Celebration", addrEn: "Pansy Hall (rooftop) · 793/57/16 Tran Xuan Soan, Tan Hung (District 7), Ho Chi Minh City", time: "17:30",
                schedule: [["17:30", "Đón khách", "5:30 PM", "Reception", "glass"], ["~17:50", "Ngắm hoàng hôn", "~5:50 PM", "Sunset", "sun"], ["18:30", "Làm lễ & khai tiệc", "6:30 PM", "Ceremony & dinner", "rings"]],
                note: "Đến sớm cùng ngắm hoàng hôn và chụp ảnh với cô dâu chú rể nhé!", noteEn: "Come early to watch the sunset and take photos with the bride and groom!",
-               iso: "2027-01-16", lunar: "Tức 09 tháng 12 năm Bính Ngọ", place: "Maison De Charme", addr: "Trần Xuân Soạn, Quận 7, TP. Hồ Chí Minh", map: "https://maps.app.goo.gl/Y4ZwXMVZ9pRiFdXr7" },
+               iso: "2027-01-16", lunar: "Tức 09 tháng 12 năm Bính Ngọ", place: "Maison De Charme", addr: "Sảnh Pansy (sân thượng) · 793/57/16 Trần Xuân Soạn, P. Tân Hưng (Q.7), TP. Hồ Chí Minh", map: "https://maps.app.goo.gl/Y4ZwXMVZ9pRiFdXr7" },
     nhagai:  { tag: "Nhà gái", name: "Lễ Vu Quy & Tiệc Cưới", time: "Đang cập nhật", iso: "2026-12-26", lunar: "Tức 18 tháng 11 năm Bính Ngọ", place: "Tư gia nhà gái", addr: "Cát Minh, Đề Gi, Bình Định", icon: "home" },
-    nhatrai: { tag: "Nhà trai", name: "Lễ Thành Hôn & Tiệc Cưới", time: "Đang cập nhật", iso: "2026-12-27", lunar: "Tức 19 tháng 11 năm Bính Ngọ", place: "Tư gia nhà trai", addr: "Mỹ Cát, An Lương, Bình Định", icon: "rings" }
+    nhatrai: { tag: "Nhà trai", name: "Lễ Thành Hôn & Tiệc Cưới", time: "Đang cập nhật", timeText: "Rước dâu buổi sáng · tiệc trưa (giờ cụ thể báo sau)", iso: "2026-12-27", lunar: "Tức 19 tháng 11 năm Bính Ngọ", place: "Tư gia nhà trai", addr: "Mỹ Cát, An Lương, Bình Định", icon: "rings" }
   },
   modes: {
     sg:  { main: ["sg"], extra: ["nhagai", "nhatrai"], date: "2027-01-16", time: "17:30", eyebrow: "Trân trọng báo hỉ",
@@ -486,6 +488,15 @@ const INFO = {
     en:  { main: ["sg"], extra: [], date: "2027-01-16", time: "17:30", en: true, eyebrow: "Together with our families",
            lead: "We would love to celebrate this new chapter with you in Saigon." },
     que: { main: ["nhagai", "nhatrai"], extra: [], date: "2026-12-27", eyebrow: "Trân trọng báo tin",
+           lead: "Thật vui nếu bạn có mặt trong ngày chúng mình về chung một nhà." },
+    /* theo bên mời: khách nhà trai chỉ thấy 27/12, khách nhà gái chỉ thấy 26/12 */
+    sgt: { main: ["sg"], extra: ["nhatrai"], date: "2027-01-16", time: "17:30", eyebrow: "Trân trọng báo hỉ",
+           lead: "Sau lễ cưới ở quê, tụi mình muốn mời bạn bè ở Sài Gòn một buổi tiệc thật ấm cúng để chung vui." },
+    sgg: { main: ["sg"], extra: ["nhagai"], date: "2027-01-16", time: "17:30", eyebrow: "Trân trọng báo hỉ",
+           lead: "Sau lễ cưới ở quê, tụi mình muốn mời bạn bè ở Sài Gòn một buổi tiệc thật ấm cúng để chung vui." },
+    quet: { main: ["nhatrai"], extra: [], date: "2026-12-27", eyebrow: "Trân trọng báo tin",
+           lead: "Thật vui nếu bạn có mặt trong ngày chúng mình về chung một nhà." },
+    queg: { main: ["nhagai"], extra: [], date: "2026-12-26", eyebrow: "Trân trọng báo tin",
            lead: "Thật vui nếu bạn có mặt trong ngày chúng mình về chung một nhà." }
   },
   gifts: [
@@ -507,7 +518,8 @@ const $ = id => document.getElementById(id);
 const HASH = location.hash.replace("#", "");
 const [HM, HP = ""] = HASH.split("-");
 const P = location.pathname;
-const MODE_KEY = (HM === "que" || /\/que(\.html)?\/?$/.test(P)) ? "que" : (HM === "en" || /\/en(\.html)?\/?$/.test(P)) ? "en" : HM === "sgo" ? "sgo" : "sg";
+const MODE_KEY = ["sg", "sgo", "sgt", "sgg", "que", "quet", "queg", "en"].includes(HM) ? HM : /\/que(\.html)?\/?$/.test(P) ? "que" : /\/en(\.html)?\/?$/.test(P) ? "en" : "sg";
+const QUE = MODE_KEY.startsWith("que");
 /* Khách mời cá nhân hoá: #sgo-<mã> (chỉ tiệc SG), #sg-<mã> (SG + quê không bắt buộc), #que-<mã>, #en-<mã>. Mã do Sổ khách mời tạo (tên trên thiệp, mã khách, cách mời, số người). */
 const GUEST = (() => {
   if (!/^[a-z2-7]+$/.test(HP)) return null;
@@ -516,7 +528,7 @@ const GUEST = (() => {
     for (const ch of HP) { val = (val << 5) | A.indexOf(ch); bits += 5; if (bits >= 8) { out.push((val >> (bits - 8)) & 255); bits -= 8; } val &= (1 << bits) - 1; }
     const f = new TextDecoder().decode(new Uint8Array(out)).split("~");
     if (f[0] !== "2" || !f[1]) return null;
-    return { name: f[1].slice(0, 80), id: (f[2] || "").replace(/[^a-z0-9]/gi, "").slice(0, 24), tone: f[3] === "t" ? "t" : "k", n: Math.min(5, Math.max(1, parseInt(f[4], 10) || 1)) };
+    return { name: f[1].slice(0, 80), id: (f[2] || "").replace(/[^a-z0-9]/gi, "").slice(0, 24), tone: f[3] === "t" ? "t" : "k", n: Math.min(5, Math.max(1, parseInt(f[4], 10) || 1)), self: (f[5] || "").slice(0, 60), goi: (f[6] || "").slice(0, 40), we: ["tụi em", "tụi con", "anh chị"].includes(f[7]) ? f[7] : "" };
   } catch (e) { return null; }
 })();
 const MODE = INFO.modes[MODE_KEY], EN = !!MODE.en, L = (vi, en) => EN ? en : vi;
@@ -540,7 +552,7 @@ if (GUEST) {
   $("to-k").textContent = EN ? "Dear" : (GUEST.tone === "t" ? "Thân mời" : "Trân trọng kính mời");
   $("to-name").textContent = GUEST.name;
   $("to-with").textContent = EN ? `to the wedding of ${INFO.groom} & ${INFO.bride}` : `đến chung vui cùng ${INFO.groom} & ${INFO.bride}`;
-  $("dear").textContent = (EN ? "Dear " : "Thân gửi ") + GUEST.name; $("dear").hidden = false;
+  $("dear").textContent = (EN ? "Dear " : GUEST.tone === "t" ? "Thân gửi " : "Kính gửi ") + GUEST.name; $("dear").hidden = false;
   document.title = `${GUEST.name} · ${INFO.groom} & ${INFO.bride}`;
 }
 
@@ -553,17 +565,32 @@ const D = parts(MODE.date);
 /* hero */
 $("eyebrow").textContent = MODE.eyebrow;
 $("lead").textContent = MODE.lead;
+/* Xưng hô theo từng khách (từ Sổ khách mời): "anh chị", "sếp", "mọi người"… thay cho "bạn"; "tụi em" thay cho "chúng mình" */
+if (GUEST && !EN && (GUEST.goi || GUEST.we)) {
+  const G = GUEST.goi || "bạn", W = GUEST.we || "chúng mình", W2 = GUEST.we || "tụi mình", cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  $("lead").textContent = QUE ? `Thật vui nếu ${G} có mặt trong ngày ${W} về chung một nhà.` : `Sau lễ cưới ở quê, ${W2} muốn mời ${G} chung vui trong một buổi tiệc thật ấm cúng ở Sài Gòn.`;
+  $("s-txt").textContent = $("s-txt").textContent.replace("có bạn cùng chứng kiến", `có ${G} cùng chứng kiến`);
+  $("x-h").textContent = `Nếu ${G} về quê được`;
+  $("x-note").textContent = `Không bắt buộc đâu ${/^tụi (em|con)$/.test(W) ? "ạ" : "nhé"}. Nếu ${G} sắp xếp được thì về Bình Định chơi với ${W2}, ở quê vui lắm!`;
+  $("r-h").textContent = `${cap(G)} sẽ đến chứ?`;
+  $("r-sub").textContent = `Cho ${W} biết để giữ chỗ cho ${G} ${/^tụi (em|con)$/.test(W) ? "ạ" : "nhé"}.`;
+  $("rsvp-sent").textContent = `Cảm ơn ${G}! ${cap(W)} đã nhận được phản hồi.`;
+  $("r-fail").textContent = `Lời nhắn đã được sao chép. ${cap(G)} bấm nút dưới để mở Zalo, dán và gửi cho ${W2} nhé!`;
+  $("g-sub").textContent = `Sự hiện diện của ${G} là món quà quý nhất. Nếu không đến được, ${G} vẫn có thể gửi lời chúc qua đây.`;
+  $("t-big").textContent = `Cảm ơn ${G}`;
+  $("t-sub").textContent = `vì đã là một phần trong câu chuyện của ${W}.`;
+}
 $("lt-dt").textContent = `${pad(D.d)} · ${pad(D.m)} · ${D.y}`;
 $("lt-eb").textContent = L("Thiệp mời", "Invitation");
 $("h-wd").textContent = EN ? WD_EN[D.wd] : WD[D.wd];
 $("h-day").textContent = pad(D.d);
 $("h-my").textContent = EN ? `${MON_EN[D.m-1].slice(0,3)} ${D.y}` : `Tháng ${pad(D.m)} · ${D.y}`;
 $("h-lunar").textContent = EN ? "" : mainEv.lunar;
-$("h-place").textContent = MODE_KEY === "que" ? "Bình Định" : `${mainEv.place} · ${EN ? "Saigon" : "Sài Gòn"}`;
+$("h-place").textContent = QUE ? "Bình Định" : `${mainEv.place} · ${EN ? "Saigon" : "Sài Gòn"}`;
 $("sig").textContent = `${INFO.groom.split(" ").pop()} & ${INFO.bride.split(" ").pop()}`;
 $("sign").textContent = `${INFO.groom} & ${INFO.bride} · ${pad(D.d)}.${pad(D.m)}.${D.y}`;
-$("pm").innerHTML = MODE_KEY === "que" ? "BÌNH ĐỊNH<br>27.12.2026" : (EN ? "SAIGON" : "SÀI GÒN") + "<br>16.01.2027";
-if (MODE_KEY === "que") $("st-d").textContent = "27 · 12";
+$("pm").innerHTML = MODE_KEY === "queg" ? "BÌNH ĐỊNH<br>26.12.2026" : QUE ? "BÌNH ĐỊNH<br>27.12.2026" : (EN ? "SAIGON" : "SÀI GÒN") + "<br>16.01.2027";
+if (QUE) $("st-d").textContent = MODE_KEY === "queg" ? "26 · 12" : "27 · 12";
 $("ph-g").textContent = INFO.groomPhone; $("ph-g").href = "tel:" + INFO.groomPhone.replace(/\s/g, "");
 $("ph-b").textContent = INFO.bridePhone; $("ph-b").href = "tel:" + INFO.bridePhone.replace(/\s/g, "");
 $("zl-g").href = "https://zalo.me/" + INFO.groomPhone.replace(/\s/g, ""); $("zl-b").href = "https://zalo.me/" + INFO.bridePhone.replace(/\s/g, "");
@@ -644,7 +671,7 @@ function renderEvents(keys, wrap, optional){
     d.querySelector("h3").textContent = e.name;
     d.querySelector(".date").textContent = evDate(e);
     d.querySelector(".lun").textContent = e.lunar || "";
-    d.querySelector(".time").textContent = /\d/.test(e.time) ? L("Đón khách lúc ", "Guests welcome from ") + (EN && e.schedule ? e.schedule[0][2] : e.time) : L("Giờ tổ chức: đang cập nhật", "Time: to be announced");
+    d.querySelector(".time").textContent = /\d/.test(e.time) ? L("Đón khách lúc ", "Guests welcome from ") + (EN && e.schedule ? e.schedule[0][2] : e.time) : (e.timeText && !EN ? e.timeText : L("Giờ tổ chức: đang cập nhật", "Time: to be announced"));
     d.querySelector(".place").textContent = e.place;
     d.querySelector(".addr").textContent = e.addr;
     d.querySelector("a").href = e.map || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(e.addr);
@@ -713,7 +740,7 @@ picks.addEventListener("change", ev => {
   else if (ev.target !== none && ev.target.checked) none.checked = false;
 });
 const form = $("rsvp-form");
-if (GUEST) { form.name.value = GUEST.name; form.count.value = String(GUEST.n); if (!EN && GUEST.id) form.side.value = GUEST.id[0] === "v" ? "Nhà gái" : "Nhà trai"; }
+if (GUEST) { form.name.value = GUEST.self || GUEST.name; form.count.value = String(GUEST.n); if (!EN && GUEST.id) form.side.value = GUEST.id[0] === "v" ? "Nhà gái" : "Nhà trai"; }
 form.addEventListener("submit", e => {
   e.preventDefault();
   const name = form.name.value.trim();

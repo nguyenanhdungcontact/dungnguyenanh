@@ -252,16 +252,30 @@ input:focus,select:focus,textarea:focus{border-bottom-color:var(--ink)}
 .env .label .with{font-family:var(--display);font-style:italic;font-size:16px;margin:0 18px 14px}
 .dear{font-family:var(--script);font-size:clamp(30px,8vw,40px);line-height:1.15;color:var(--ink);margin:2px 0 12px}
 
-/* name card tied under the ribbon: ink on cream paper, the ribbon runs behind it */
-.env::after{height:42%;background:linear-gradient(transparent,rgba(20,26,36,.5))}
-#to-guest,#to-any{display:inline-block;position:relative;background:#F7F2E8 var(--grain);color:var(--ink);text-shadow:none;padding:18px 26px 16px;margin:0 16px 18px;max-width:min(90vw,440px);border-radius:3px;box-shadow:0 16px 36px rgba(20,24,32,.38),0 2px 6px rgba(20,24,32,.22)}
-#to-guest::before,#to-any::before{content:"";position:absolute;inset:6px;border:1px solid #d8cbb3;pointer-events:none}
-#to-guest::after,#to-any::after{content:"";position:absolute;left:50%;top:-7px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#EFE7D8;border:1px solid #cdbfa6;box-shadow:inset 0 1px 2px rgba(0,0,0,.18)}
-#to-guest .to,#to-any .to{color:var(--gold);font-size:15px;font-weight:500;letter-spacing:.05em}
-#to-guest .gn{color:var(--ink);margin:4px 0 2px}
-#to-any .nm{color:var(--ink);font-size:clamp(32px,9vw,44px);margin:4px 0 0}
-#to-guest .with{color:var(--ink-soft);font-size:15px;font-weight:400;margin:2px 0 0}
-.env .label .tap{background:rgba(18,24,34,.45);border-color:rgba(255,255,255,.8);font-weight:500;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+/* Option 1 · thư sáp niêm: cream paper envelope, navy wax seal, stamp + postmark, guest name written like an address */
+.env{background:linear-gradient(180deg,#F7F2E8 0%,#EFE6D6 100%)}
+.env .art,.ribbon,.bow,.env::after{display:none}
+.env .body{background:linear-gradient(180deg,#F7F2E8 0%,#EFE6D6 100%);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+.env .flap i{background:linear-gradient(180deg,#EDE3D1 0%,#E4D7C0 100%);backdrop-filter:none;-webkit-backdrop-filter:none;filter:drop-shadow(0 10px 14px rgba(46,64,87,.18))}
+.env svg.seams path:first-child{stroke:rgba(46,64,87,.14)}
+.seal{position:absolute;z-index:7;left:50%;top:47%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#4A6282 0%,#2E4057 55%,#1C2838 100%);box-shadow:0 6px 14px rgba(20,28,40,.4),0 0 0 5px #2B3C52,0 0 0 7px rgba(43,60,82,.35);display:grid;place-items:center;transition:transform .6s cubic-bezier(.5,0,.3,1),opacity .5s;animation:sealpulse 2.4s ease-in-out infinite}
+.seal span{width:70px;height:70px;border-radius:50%;border:1.5px solid rgba(233,214,168,.7);display:grid;place-items:center;font-family:var(--display);font-style:italic;font-weight:600;font-size:26px;color:#E9D6A8;letter-spacing:1px}
+@keyframes sealpulse{50%{transform:scale(1.05)}}
+.env.s1 .seal{animation:none;transform:scale(1.3) rotate(-10deg);opacity:0}
+.stamp-wrap{position:absolute;z-index:6;right:24px;top:calc(22px + env(safe-area-inset-top));width:82px;height:98px;transform:rotate(4deg);filter:drop-shadow(0 3px 5px rgba(46,64,87,.25));transition:opacity .5s}
+.stamp{width:100%;height:100%;background:#FFFDF8;padding:7px;box-sizing:border-box;-webkit-mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle 4px,#0000 97%,#000) -5px -5px/10px 10px round;mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle 4px,#0000 97%,#000) -5px -5px/10px 10px round}
+.stamp img{width:100%;height:66px;object-fit:cover;display:block}
+.stamp span{display:block;font-family:var(--display);font-size:11px;text-align:center;margin-top:2px;color:var(--ink)}
+.postmark{position:absolute;z-index:6;right:72px;top:calc(36px + env(safe-area-inset-top));width:72px;height:72px;border-radius:50%;border:1.5px solid rgba(176,138,78,.75);display:grid;place-items:center;text-align:center;font-size:8px;line-height:1.35;letter-spacing:1px;color:#9A7740;transform:rotate(-12deg);transition:opacity .5s}
+.env.s1 .stamp-wrap,.env.s1 .postmark{opacity:0}
+.env .label{left:28px;right:28px;bottom:calc(7% + env(safe-area-inset-bottom));text-align:left;color:var(--ink);text-shadow:none}
+#to-guest,#to-any{display:block;margin:0 0 22px}
+#to-guest .to{font-family:var(--body);font-style:normal;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#9A7740;font-weight:500}
+#to-guest .gn{font-family:var(--script);font-size:clamp(36px,11vw,48px);line-height:1.1;color:var(--ink);margin:6px 0 8px;padding-bottom:8px;border-bottom:1px dashed rgba(46,64,87,.3)}
+#to-guest .with{font-family:var(--display);font-style:italic;font-size:18px;color:var(--ink-soft);margin:0}
+#to-any .to{font-family:var(--display);font-style:italic;font-size:18px;color:var(--ink-soft)}
+#to-any .nm{font-family:var(--script);font-size:clamp(36px,11vw,46px);line-height:1.12;color:var(--ink);margin:4px 0 0;padding-bottom:8px;border-bottom:1px dashed rgba(46,64,87,.3)}
+.env .label .tap{display:flex;width:max-content;margin:0 auto;background:transparent;border:1px solid var(--ink);color:var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none;animation:sealpulse 2.4s ease-in-out infinite}
 
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;filter:none;transition:none}.bow .lp,.env .label .tap{animation:none}}
 </style>
@@ -299,8 +313,11 @@ input:focus,select:focus,textarea:focus{border-bottom-color:var(--ink)}
     <div id="to-guest" hidden><div class="to" id="to-k"></div><div class="gn" id="to-name"></div><div class="with" id="to-with"></div></div>
     <div id="to-any"><div class="to" data-en="You are invited to the wedding of">Trân trọng kính mời bạn đến chung vui cùng</div>
     <div class="nm"><span data-k="groom"></span> &amp; <span data-k="bride"></span></div></div>
-    <span class="tap"><span data-en="Tap the ribbon to open">Chạm vào nơ để mở thiệp</span></span>
+    <span class="tap"><span data-en="Tap the seal to open">Chạm vào dấu sáp để mở thư</span></span>
   </div>
+  <div class="stamp-wrap" aria-hidden="true"><div class="stamp"><img src="p4.jpg" alt=""><span id="st-d">16 · 01</span></div></div>
+  <div class="postmark" id="pm" aria-hidden="true"></div>
+  <div class="seal" aria-hidden="true"><span>D&amp;L</span></div>
 </div>
 
 <main id="main">
@@ -545,6 +562,8 @@ $("h-lunar").textContent = EN ? "" : mainEv.lunar;
 $("h-place").textContent = MODE_KEY === "que" ? "Bình Định" : `${mainEv.place} · ${EN ? "Saigon" : "Sài Gòn"}`;
 $("sig").textContent = `${INFO.groom.split(" ").pop()} & ${INFO.bride.split(" ").pop()}`;
 $("sign").textContent = `${INFO.groom} & ${INFO.bride} · ${pad(D.d)}.${pad(D.m)}.${D.y}`;
+$("pm").innerHTML = MODE_KEY === "que" ? "BÌNH ĐỊNH<br>27.12.2026" : (EN ? "SAIGON" : "SÀI GÒN") + "<br>16.01.2027";
+if (MODE_KEY === "que") $("st-d").textContent = "27 · 12";
 $("ph-g").textContent = INFO.groomPhone; $("ph-g").href = "tel:" + INFO.groomPhone.replace(/\s/g, "");
 $("ph-b").textContent = INFO.bridePhone; $("ph-b").href = "tel:" + INFO.bridePhone.replace(/\s/g, "");
 $("zl-g").href = "https://zalo.me/" + INFO.groomPhone.replace(/\s/g, ""); $("zl-b").href = "https://zalo.me/" + INFO.bridePhone.replace(/\s/g, "");

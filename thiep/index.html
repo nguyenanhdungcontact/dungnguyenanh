@@ -252,6 +252,14 @@ input:focus,select:focus,textarea:focus{border-bottom-color:var(--ink)}
 .env .label .with{font-family:var(--display);font-style:italic;font-size:16px;margin:0 18px 14px}
 .dear{font-family:var(--script);font-size:clamp(30px,8vw,40px);line-height:1.15;color:var(--ink);margin:2px 0 12px}
 
+/* label on the envelope: readable over the white ribbon and bright sky */
+.env::after{height:58%;background:linear-gradient(transparent,rgba(20,26,36,.55) 42%,rgba(20,26,36,.8))}
+.env .label{text-shadow:0 1px 3px rgba(0,0,0,.65),0 2px 18px rgba(0,0,0,.5)}
+.env .label::before{content:"";position:absolute;left:50%;top:50%;width:min(125%,640px);height:160%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(18,24,34,.62),rgba(18,24,34,0));z-index:-1;pointer-events:none}
+.env .label .to{font-size:18px;font-weight:600;letter-spacing:.02em}
+.env .label .with{font-size:17px;font-weight:600}
+.env .label .tap{background:rgba(18,24,34,.5);border-color:rgba(255,255,255,.8);font-weight:500}
+
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;filter:none;transition:none}.bow .lp,.env .label .tap{animation:none}}
 </style>
 </head>

@@ -9,7 +9,7 @@ Trang tĩnh, chỉ cần đưa cả thư mục `thiep/` lên hosting.
 - `#en-<mã>` bản tiếng Anh
 
 Không có mã thì là thiệp chung (`#que`, `#en` vẫn dùng được).
-Khi chạy trên tên miền *.dungnguyenanh.com, form xác nhận gửi thẳng về Google Sheet
+Khi chạy trên hosting riêng (*.dungnguyenanh.com, *.pages.dev, *.github.io…), form xác nhận gửi thẳng về Google Sheet
 “Thiệp cưới – Danh sách khách phản hồi”; nơi khác thì sao chép lời nhắn và mở Zalo.
 
 Cloudflare Pages: tạo project mới từ repo này, nhánh `thiep-cuoi`,

@@ -697,7 +697,7 @@ form.addEventListener("submit", e => {
   $("rsvp-text").textContent = lines.join("\n");
   $("rsvp-result").hidden = false; $("rsvp-sent").hidden = true; $("rsvp-fail").hidden = true;
   /* Trên tên miền riêng: gửi thẳng về Google Sheet. Trên link claude.ai trình duyệt chặn gửi ra ngoài, nên sao chép lời nhắn và mở Zalo. */
-  const ON_SITE = /(^|\.)dungnguyenanh\.com$/.test(location.hostname);
+  const ON_SITE = /(^|\.)(dungnguyenanh\.com|pages\.dev|github\.io|netlify\.app|vercel\.app)$/.test(location.hostname);
   if (!ON_SITE || !INFO.rsvpEndpoint) { $("rsvp-fail").hidden = false; copy(lines.join("\n")); $("rsvp-result").scrollIntoView({ behavior: "smooth", block: "center" }); }
   if (INFO.rsvpEndpoint && ON_SITE) {
     const btn = form.querySelector("button[type=submit]"); btn.disabled = true;

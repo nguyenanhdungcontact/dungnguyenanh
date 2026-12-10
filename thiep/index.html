@@ -387,7 +387,7 @@ input:focus,select:focus,textarea:focus{border-bottom-color:var(--ink)}
   <div class="ornate rv d2" id="events"></div>
   <div id="extra" hidden>
     <div class="extra-h rv" id="x-h">Nếu bạn về quê được</div>
-    <p class="extra-note rv" id="x-note">Không bắt buộc đâu nhé. Bạn nào sắp xếp được thì về Bình Định chơi với tụi mình, ở quê vui lắm!</p>
+    <p class="extra-note rv" id="x-note">Không bắt buộc đâu nhé. Bạn nào sắp xếp được thì về quê chơi với tụi mình, ở quê vui lắm!</p>
     <div class="ornate rv" id="events-extra"></div>
   </div>
 </section>
@@ -468,8 +468,8 @@ input:focus,select:focus,textarea:focus{border-bottom-color:var(--ink)}
 const INFO = {
   groom: "Anh Dũng", bride: "Kiều Linh",
   groomFull: "Nguyễn Anh Dũng", brideFull: "Nguyễn Kiều Linh",
-  groomFather: "Ông Nguyễn Hữu Ký", groomMother: "Bà Nguyễn Thị Bảy", groomHome: "Mỹ Cát, An Lương, Bình Định",
-  brideFather: "Ông Nguyễn Văn Thuật", brideMother: "Bà Từ Thị Dung", brideHome: "Cát Minh, Đề Gi, Bình Định",
+  groomFather: "Ông Nguyễn Hữu Ký", groomMother: "Bà Nguyễn Thị Bảy", groomHome: "Chánh Hội, An Lương, Gia Lai",
+  brideFather: "Ông Nguyễn Văn Thuật", brideMother: "Bà Từ Thị Dung", brideHome: "Cát Minh, Đề Gi, Gia Lai",
   rsvpEndpoint: "https://script.google.com/macros/s/AKfycby7UgUtVdCVtvFQjaRZEtyZ1VcqFWVDtdtv7sml2ofiNdaIhFElANa8B_LfyfK_OclIUA/exec",
   groomPhone: "0902 346 542", bridePhone: "0375 902 883",
   events: {
@@ -479,10 +479,10 @@ const INFO = {
                iso: "2027-01-16", lunar: "Tức 09 tháng 12 năm Bính Ngọ", place: "Maison De Charme", addr: "Sảnh Pansy (sân thượng) · 793/57/16 Trần Xuân Soạn, P. Tân Hưng (Q.7), TP. Hồ Chí Minh", map: "https://maps.app.goo.gl/Y4ZwXMVZ9pRiFdXr7" },
     nhagai:  { tag: "Nhà gái", name: "Tiệc Vu Quy", time: "10:30", timeLabel: "Khai tiệc lúc 10:30",
                schedule: [["10:30", "Khai tiệc", "10:30 AM", "Lunch reception", "glass"]], note: "Tiệc trưa tại tư gia nhà gái, rất mong được đón tiếp!",
-               iso: "2026-12-26", lunar: "Tức 18 tháng 11 năm Bính Ngọ", place: "Tư gia nhà gái", addr: "Cát Minh, Đề Gi, Bình Định", icon: "home" },
-    nhatrai: { tag: "Nhà trai", name: "Lễ Tân Hôn & Tiệc Cưới", time: "08:00", timeLabel: "Làm lễ lúc 8:00 · Đãi khách lúc 10:00", calHours: 5,
+               iso: "2026-12-26", lunar: "Tức 18 tháng 11 năm Bính Ngọ", place: "Tư gia nhà gái", addr: "Cát Minh, Đề Gi, Gia Lai", map: "https://maps.app.goo.gl/qYnFizzdgsi4y99i8", cal: ["10:00", "13:30"], icon: "home" },
+    nhatrai: { tag: "Nhà trai", name: "Lễ Tân Hôn & Tiệc Cưới", time: "08:00", timeLabel: "Làm lễ lúc 8:00 · Đãi khách lúc 10:00",
                schedule: [["08:00", "Lễ Tân Hôn", "8:00 AM", "Wedding ceremony", "rings"], ["10:00", "Đãi khách", "10:00 AM", "Lunch reception", "glass"]], note: "Lễ Tân Hôn và tiệc trưa tại tư gia nhà trai, rất mong được đón tiếp!",
-               iso: "2026-12-27", lunar: "Tức 19 tháng 11 năm Bính Ngọ", place: "Tư gia nhà trai", addr: "Mỹ Cát, An Lương, Bình Định", icon: "rings" }
+               iso: "2026-12-27", lunar: "Tức 19 tháng 11 năm Bính Ngọ", place: "Tư gia nhà trai", addr: "Chánh Hội, An Lương, Gia Lai", map: "https://maps.app.goo.gl/YLLszM2NspHUfPhN7", cal: ["09:30", "13:00"], icon: "rings" }
   },
   modes: {
     sg:  { main: ["sg"], extra: ["nhagai", "nhatrai"], date: "2027-01-16", time: "17:30", eyebrow: "Trân trọng báo hỉ",
@@ -575,7 +575,7 @@ if (GUEST && !EN && (GUEST.goi || GUEST.we)) {
   $("lead").textContent = QUE ? `Thật vui nếu ${G} có mặt trong ngày ${W} về chung một nhà.` : MODE_KEY === "sgo" ? `${cap(W2)} muốn mời ${G} chung vui trong một buổi tiệc báo hỉ thật ấm cúng ở Sài Gòn.` : `Sau lễ cưới ở quê, ${W2} muốn mời ${G} chung vui trong một buổi tiệc thật ấm cúng ở Sài Gòn.`;
   $("s-txt").textContent = $("s-txt").textContent.replace("có bạn cùng chứng kiến", `có ${G} cùng chứng kiến`);
   $("x-h").textContent = `Nếu ${G} về quê được`;
-  $("x-note").textContent = `Không bắt buộc đâu ${/^tụi (em|con)$/.test(W) ? "ạ" : "nhé"}. Nếu ${G} sắp xếp được thì về Bình Định chơi với ${W2}, ở quê vui lắm!`;
+  $("x-note").textContent = `Không bắt buộc đâu ${/^tụi (em|con)$/.test(W) ? "ạ" : "nhé"}. Nếu ${G} sắp xếp được thì về quê chơi với ${W2}, vui lắm!`;
   $("r-h").textContent = `${cap(G)} sẽ đến chứ?`;
   $("r-sub").textContent = `Cho ${W} biết để giữ chỗ cho ${G} ${/^tụi (em|con)$/.test(W) ? "ạ" : "nhé"}.`;
   $("rsvp-sent").textContent = `Cảm ơn ${G}! ${cap(W)} đã nhận được phản hồi.`;
@@ -590,10 +590,10 @@ $("h-wd").textContent = EN ? WD_EN[D.wd] : WD[D.wd];
 $("h-day").textContent = pad(D.d);
 $("h-my").textContent = EN ? `${MON_EN[D.m-1].slice(0,3)} ${D.y}` : `Tháng ${pad(D.m)} · ${D.y}`;
 $("h-lunar").textContent = EN ? "" : mainEv.lunar;
-$("h-place").textContent = QUE ? "Bình Định" : `${mainEv.place} · ${EN ? "Saigon" : "Sài Gòn"}`;
+$("h-place").textContent = QUE ? (MODE.main.length === 1 ? `${mainEv.place} · Gia Lai` : "Gia Lai") : `${mainEv.place} · ${EN ? "Saigon" : "Sài Gòn"}`;
 $("sig").textContent = `${INFO.groom.split(" ").pop()} & ${INFO.bride.split(" ").pop()}`;
 $("sign").textContent = `${INFO.groom} & ${INFO.bride} · ${pad(D.d)}.${pad(D.m)}.${D.y}`;
-$("pm").innerHTML = MODE_KEY === "queg" ? "BÌNH ĐỊNH<br>26.12.2026" : QUE ? "BÌNH ĐỊNH<br>27.12.2026" : (EN ? "SAIGON" : "SÀI GÒN") + "<br>16.01.2027";
+$("pm").innerHTML = MODE_KEY === "queg" ? "GIA LAI<br>26.12.2026" : QUE ? "GIA LAI<br>27.12.2026" : (EN ? "SAIGON" : "SÀI GÒN") + "<br>16.01.2027";
 if (QUE) $("st-d").textContent = MODE_KEY === "queg" ? "26 · 12" : "27 · 12";
 $("ph-g").textContent = INFO.groomPhone; $("ph-g").href = "tel:" + INFO.groomPhone.replace(/\s/g, "");
 $("ph-b").textContent = INFO.bridePhone; $("ph-b").href = "tel:" + INFO.bridePhone.replace(/\s/g, "");
@@ -692,7 +692,9 @@ function gcal(e){
   const p = parts(e.iso), ymd = d => `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}`;
   let dates;
   if (/^\d{1,2}:\d{2}$/.test(e.time)) {
-    const [h, mi] = e.time.split(":").map(Number), s = new Date(Date.UTC(p.y, p.m - 1, p.d, h - 7, mi)), en = new Date(s.getTime() + (e.calHours || 4.5) * 3600e3);
+    /* lịch của khách: e.cal = [giờ đến, giờ về] (khách đến khoảng 30 phút trước giờ đãi); không có thì từ giờ đón khách, dài 4,5 tiếng */
+    const at = t => { const [h, mi] = t.split(":").map(Number); return new Date(Date.UTC(p.y, p.m - 1, p.d, h - 7, mi)); };
+    const s = at(e.cal ? e.cal[0] : e.time), en = e.cal ? at(e.cal[1]) : new Date(s.getTime() + 4.5 * 3600e3);
     const f = d => d.toISOString().replace(/\.\d{3}/, "").replace(/[-:]/g, "");
     dates = f(s) + "/" + f(en);
   } else dates = ymd(new Date(Date.UTC(p.y, p.m - 1, p.d))) + "/" + ymd(new Date(Date.UTC(p.y, p.m - 1, p.d + 1)));

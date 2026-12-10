@@ -193,6 +193,7 @@ textarea.in{min-height:90px;resize:vertical;line-height:1.45}
 .gate .err{color:var(--warn);font-size:13px;min-height:18px;margin-top:10px}
 .gate .seal{font:700 44px/1 "Cormorant Garamond",serif;color:var(--gold)}
 </style>
+<style>.resp{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--wash);border:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--ink)}.resp b{color:var(--ok)}</style>
 <div class="gate" id="gate" hidden><form class="card" id="gateF"><div class="seal" aria-hidden="true">囍</div><h1>Sổ khách mời</h1><p>Anh Dũng &amp; Kiều Linh. Đăng nhập một lần, máy này sẽ nhớ.</p><input id="gateU" name="username" autocomplete="username" autocapitalize="characters" spellcheck="false" placeholder="Tên: AD hoặc KL" aria-label="Tên đăng nhập"><input id="gateI" name="password" type="password" autocomplete="current-password" placeholder="Mật khẩu" aria-label="Mật khẩu" style="margin-top:10px;letter-spacing:.04em"><button type="submit">Đăng nhập</button><div class="err" id="gateE" role="alert"></div></form></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="grab"></div><div id="shBody"></div></div>
 
@@ -236,7 +237,7 @@ const GDEF=['Base','Google','DUE','A1','A2','SWAT','MSD','PNT','Rùa','AZ','ĐH'
 const lbl=(arr,v)=>(arr.find(a=>a[0]===v)||[,''])[1];
 
 /* ---------- logic ---------- */
-const party=g=>(+g.n||1)+(['vợ','chồng','người yêu','+1'].includes(g.partner)?1:0)+(+g.kids||0);
+const party=g=>(g.resp&&g.rsvp!=='no'&&+g.resp.count>0)?+g.resp.count:(+g.n||1)+(['vợ','chồng','người yêu','+1'].includes(g.partner)?1:0)+(+g.kids||0);
 function words(g){
   const T=(g.title||'').trim(),t=T.toLowerCase(),isB=!T||t==='bạn',elder=['cô','chú','bác'].includes(t),grp=isB&&(+g.n||1)>1;
   const goi=grp?'mọi người':isB?'bạn':t;
@@ -283,7 +284,7 @@ function link(g){
   const w=words(g),tone=(w.isB||w.t==='em')?'t':'k',mode=g.lang==='en'?'en':g.invite==='que'?(g.side==='vo'?'queg':'quet'):g.invite==='sg'?'sgo':(g.side==='vo'?'sgg':'sgt');
   /* cách xưng hô trên thiệp: khách gọi là gì (để trống = "bạn"), cô dâu chú rể tự xưng là gì (để trống = "chúng mình") */
   const kid=(+g.kids||0)>0,eld=['cô','chú','bác'].includes(w.t),tg=eld?w.kem.replace(/ và các em$/,''):kid?`gia đình ${w.goi}`:(!w.isB||w.goi==='mọi người')?w.kem:'',we={em:'tụi em',con:'tụi con',anh:'anh chị','chị':'anh chị'}[w.xung]||'';
-  return base+'#'+mode+'-'+b32e(['2',cardName(g).replace(/~/g,'-'),g.id||'',tone,Math.min(5,party(g)),(g.name||'').replace(/~/g,'-'),tg.replace(/~/g,'-'),we].join('~'));
+  return base+'#'+mode+'-'+b32e(['2',cardName(g).replace(/~/g,'-'),g.id||'',tone,Math.min(5,party(g)),cap1(w.chao).replace(/~/g,'-'),tg.replace(/~/g,'-'),we].join('~'));
 }
 function autoTpl(g){const ts=CFG.templates||TPL;const want=g.lang==='en'?'en':(g.invite||'ask');return ts.find(t=>t.id===g.tpl)||ts.find(t=>t.use===want)||ts[0]}
 function compose(g,tpl){
@@ -357,6 +358,7 @@ function row(g){
   if(g.lives)tags.push(`<span class="tg">${esc(lbl(LIVES,g.lives)||g.lives)}</span>`);
   if(r)tags.push(`<span class="tg ${r==='no'?'n':r==='maybe'?'':'y'}">${esc(lbl(RSVP,r))}</span>`);
   else tags.push(`<span class="tg ${(g.invite||'ask')==='ask'?'a':'w'}">${esc(lbl(INVITE,g.invite||'ask'))}</span>`);
+  if(g.resp)tags.push('<span class="tg y">✉ Trả lời qua thiệp</span>');
   if(g.paper)tags.push('<span class="tg w">Đã gửi thiệp giấy</span>');
   if(g.note)tags.push(`<span class="tg w">${esc(g.note.length>28?g.note.slice(0,28)+'…':g.note)}</span>`);
   return `<li class="g" data-id="${esc(g.id)}" style="--sc:${g.side==='vo'?'var(--vo)':'var(--lac)'}"><button class="tick ${g.sent?'on':''}" data-a="sent" aria-label="${g.sent?'Bỏ đánh dấu đã nhắn':'Đánh dấu đã nhắn'}" aria-pressed="${!!g.sent}">✓</button><button class="main" data-a="open"><div class="nm">${g.title?`<span class="t">${esc(g.title)}</span> `:''}<b>${esc(g.name)}</b><span class="pl">${esc(pl)}${k?` + ${k} bé`:''}${(+g.n||1)>1?` · ${+g.n} người`:''}</span>${g.star?' <span class="st" title="Khả năng đến cao">★</span>':''}</div><div class="tags">${tags.join('')}</div></button><button class="send ${g.sent?'done':''}" data-a="copy">${g.sent?'Nhắn lại':'Mời'}</button></li>`;
@@ -415,7 +417,7 @@ function guestSheet(id){
     <div class="btns"><button data-a="copyMsg">Copy tin nhắn</button><button class="gh" data-a="copyLink">Copy link thiệp</button><a class="gh" id="openInv" href="#" target="_blank" rel="noopener">Xem thiệp</a></div>
     <p class="help">Tên trên thiệp: <b id="cn"></b> · mã khách <b>${esc(id)}</b></p></div>
    <div class="f"><span>Đã nhắn mời?</span>${chips('sent',[['true','Đã nhắn'],['false','Chưa']],String(!!g.sent))}</div>
-   <div class="f"><span>Khách trả lời</span>${chips('rsvp',RSVP,g.rsvp||'')}</div>
+   <div class="f"><span>Khách trả lời</span>${chips('rsvp',RSVP,g.rsvp||'')}${respBox(g)}</div>
    <div class="f"><span>Mời ở đâu</span>${chips('invite',INVITE,g.invite||'ask')}</div>
    <div class="two"><label class="f"><span>Danh xưng</span><input class="in" data-k="title" list="tl" value="${esc(g.title||'')}" placeholder="Anh, Chị, Em…"></label><label class="f"><span>Tên</span><input class="in" data-k="name" value="${esc(g.name||'')}"></label></div>
    ${chips('title',TITLES.map(t=>[t,t]).concat([['','Không']]),g.title||'')}
@@ -432,6 +434,13 @@ function guestSheet(id){
    <div class="btns"><button class="dg" data-a="del">Xoá khách này</button></div>
   </div><datalist id="tl">${TITLES.map(t=>`<option value="${t}">`).join('')}</datalist>`,'guest');
   refreshMsg();
+}
+function respBox(g){
+  const r=g.resp;if(!r)return '';
+  const d=new Date(r.at||0),when=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} ${d.getDate()}/${d.getMonth()+1}`;
+  const EV={sg:'Tiệc SG 16/01',nhagai:'Lễ nhà gái 26/12',nhatrai:'Lễ nhà trai 27/12'};
+  const what=(r.events||[]).length?(r.events.map(k=>EV[k]||k).join(' + ')+` · ${r.count||1} người`):'Không đi được';
+  return `<div class="resp"><b>Khách tự trả lời qua thiệp</b> lúc ${esc(when)}<br>${esc(what)}${r.name?`<br>Tên khách điền: ${esc(r.name)}`:''}${r.wish?`<br>Lời chúc: “${esc(r.wish)}”`:''}</div>`;
 }
 function refreshMsg(){
   if(sheetMode!=='guest'||!openId)return;const g=G.get(openId);if(!g)return;

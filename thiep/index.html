@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Thiệp mời cưới của Anh Dũng & Kiều Linh: lễ cưới ở Bình Định 26–27.12.2026 và Tiệc Báo Hỉ tại Maison De Charme, Sài Gòn, 16.01.2027.">
+<meta name="description" content="Thiệp mời cưới của Anh Dũng & Kiều Linh. Chạm để mở thiệp.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Anh Dũng & Kiều Linh · Thiệp mời cưới">
-<meta property="og:description" content="Chạm để mở thiệp · Bình Định 26–27.12.2026 · Sài Gòn 16.01.2027">
+<meta property="og:description" content="Trân trọng kính mời đến chung vui cùng hai gia đình. Chạm để mở thiệp.">
 <meta property="og:image" content="https://thiep.dungnguyenanh.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Be+Vietnam+Pro:wght@300;400;500&family=Great+Vibes&display=swap">
 <style>
 /* A painted letter: a vellum envelope tied with a satin ribbon over a gouache version of the couple's photos.
-   Inside, a single tall card with torn-paper painted bands, a gạch bông tile frame wreathed in hoa mai, and a dark party page. */
+   Inside, a single tall card with torn-paper painted bands, a gạch bông tile frame wreathed in roses, and a dark party page. */
 :root{
   --paper:#F7F2E8; --paper2:#EFE7D8; --ink:#2E4057; --ink-soft:#5F6B78; --gold:#B08A4E;
   --tile:#3F6390; --mai:#F2C14E; --night:#1F2A33; --night-ink:#EADFC8;
@@ -416,9 +416,9 @@ input:focus,select:focus,textarea:focus{border-bottom-color:var(--ink)}
   <p class="muted rv d2" id="r-sub" style="font-size:14px" data-en="Let us know below so we can save you a seat.">Cho chúng mình biết để giữ chỗ cho bạn nhé.</p>
   <form id="rsvp-form" novalidate>
     <label><span data-en="Your name">Tên của bạn</span><input name="name" autocomplete="name" placeholder="Ví dụ: Minh Anh" data-en-ph="e.g. Alex"></label>
-    <div class="picks-title" data-en="I will attend">Bạn sẽ đến dự</div>
+    <div class="picks-title" id="picks-title" data-en="I will attend">Bạn sẽ đến dự</div>
     <div class="picks" id="picks"></div>
-    <label><span data-en="Guests (including you)">Số người (tính cả bạn)</span><select name="count"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+    <label id="count-wrap"><span data-en="Guests (including you)">Số người (tính cả bạn)</span><select name="count"><option value="" data-en="Choose">Chọn số người</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
     <label id="side-wrap">Bạn là khách của<select name="side"><option value="Nhà trai">Nhà trai</option><option value="Nhà gái">Nhà gái</option><option value="Cả hai">Cả hai bạn</option></select></label>
     <label><span data-en="Wishes for the couple">Lời chúc</span><textarea name="wish" rows="3" placeholder="Chúc hai bạn trăm năm hạnh phúc!" data-en-ph="Wishing you a lifetime of happiness!"></textarea></label>
     <div class="center"><button class="btn solid" type="submit" data-en="Send RSVP">Gửi xác nhận</button></div>
@@ -440,7 +440,7 @@ input:focus,select:focus,textarea:focus{border-bottom-color:var(--ink)}
 </section>
 
 <!-- GIFT -->
-<section class="center" style="padding-top:10px">
+<section class="center" id="gift" style="padding-top:10px">
   <div class="eyebrow rv" data-en="Wedding gift">Hộp mừng cưới</div>
   <h2 class="rv d1" data-en="With love">Gửi chút yêu thương</h2>
   <p class="muted rv d2" id="g-sub" style="font-size:14px" data-en="Your presence is the greatest gift. If you would like to send a little something, our accounts are below.">Sự hiện diện của bạn là món quà quý nhất. Nếu không đến được, bạn vẫn có thể gửi lời chúc qua đây.</p>
@@ -484,7 +484,7 @@ const INFO = {
     sg:  { main: ["sg"], extra: ["nhagai", "nhatrai"], date: "2027-01-16", time: "17:30", eyebrow: "Trân trọng báo hỉ",
            lead: "Sau lễ cưới ở quê, tụi mình muốn mời bạn bè ở Sài Gòn một buổi tiệc thật ấm cúng để chung vui." },
     sgo: { main: ["sg"], extra: [], date: "2027-01-16", time: "17:30", eyebrow: "Trân trọng báo hỉ",
-           lead: "Sau lễ cưới ở quê, tụi mình muốn mời bạn bè ở Sài Gòn một buổi tiệc thật ấm cúng để chung vui." },
+           lead: "Tụi mình muốn mời bạn chung vui trong một buổi tiệc báo hỉ thật ấm cúng ở Sài Gòn." },
     en:  { main: ["sg"], extra: [], date: "2027-01-16", time: "17:30", en: true, eyebrow: "Together with our families",
            lead: "We would love to celebrate this new chapter with you in Saigon." },
     que: { main: ["nhagai", "nhatrai"], extra: [], date: "2026-12-27", eyebrow: "Trân trọng báo tin",
@@ -568,7 +568,7 @@ $("lead").textContent = MODE.lead;
 /* Xưng hô theo từng khách (từ Sổ khách mời): "anh chị", "sếp", "mọi người"… thay cho "bạn"; "tụi em" thay cho "chúng mình" */
 if (GUEST && !EN && (GUEST.goi || GUEST.we)) {
   const G = GUEST.goi || "bạn", W = GUEST.we || "chúng mình", W2 = GUEST.we || "tụi mình", cap = s => s.charAt(0).toUpperCase() + s.slice(1);
-  $("lead").textContent = QUE ? `Thật vui nếu ${G} có mặt trong ngày ${W} về chung một nhà.` : `Sau lễ cưới ở quê, ${W2} muốn mời ${G} chung vui trong một buổi tiệc thật ấm cúng ở Sài Gòn.`;
+  $("lead").textContent = QUE ? `Thật vui nếu ${G} có mặt trong ngày ${W} về chung một nhà.` : MODE_KEY === "sgo" ? `${cap(W2)} muốn mời ${G} chung vui trong một buổi tiệc báo hỉ thật ấm cúng ở Sài Gòn.` : `Sau lễ cưới ở quê, ${W2} muốn mời ${G} chung vui trong một buổi tiệc thật ấm cúng ở Sài Gòn.`;
   $("s-txt").textContent = $("s-txt").textContent.replace("có bạn cùng chứng kiến", `có ${G} cùng chứng kiến`);
   $("x-h").textContent = `Nếu ${G} về quê được`;
   $("x-note").textContent = `Không bắt buộc đâu ${/^tụi (em|con)$/.test(W) ? "ạ" : "nhé"}. Nếu ${G} sắp xếp được thì về Bình Định chơi với ${W2}, ở quê vui lắm!`;
@@ -595,32 +595,46 @@ $("ph-g").textContent = INFO.groomPhone; $("ph-g").href = "tel:" + INFO.groomPho
 $("ph-b").textContent = INFO.bridePhone; $("ph-b").href = "tel:" + INFO.bridePhone.replace(/\s/g, "");
 $("zl-g").href = "https://zalo.me/" + INFO.groomPhone.replace(/\s/g, ""); $("zl-b").href = "https://zalo.me/" + INFO.bridePhone.replace(/\s/g, "");
 
-/* hoa mai wreath, drawn once and reused in two corners */
+/* rose wreath (hồng phấn, hồng đậm, kem) with buds, leaves and baby's breath; drawn once, reused in two corners */
 (function(){
   let s = 11; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
-  const leaf = (x, y, a, l) => `<ellipse cx="${x}" cy="${y}" rx="${l}" ry="${l*0.36}" transform="rotate(${a} ${x} ${y})" fill="${r() > .5 ? "#6E8B4E" : "#56733F"}" opacity=".92"/>`;
-  const flower = (x, y, sz, rot) => {
+  const PAL = [
+    { o: "#F6CFD0", m: "#EDAAB0", i: "#D9818E", c: "#B85A6B" },  /* hồng phấn */
+    { o: "#E99AA5", m: "#DA7787", i: "#C2576B", c: "#9E3B52" },  /* hồng đậm */
+    { o: "#FBF0E2", m: "#F3DFC8", i: "#E2C3A0", c: "#C79E78" }   /* kem */
+  ];
+  const leaf = (x, y, a, l) => {
+    const c = r() > .5 ? "#5F8150" : "#4E6E42";
+    return `<g transform="rotate(${a} ${x} ${y})"><path d="M${x - l} ${y} Q${x} ${y - l * .62} ${x + l} ${y} Q${x} ${y + l * .62} ${x - l} ${y}Z" fill="${c}" opacity=".95"/><path d="M${x - l * .8} ${y} L${x + l * .85} ${y}" stroke="#3E5A34" stroke-width=".6" opacity=".6"/></g>`;
+  };
+  const rose = (x, y, sz, rot, P) => {
     let g = `<g transform="translate(${x} ${y}) rotate(${rot})">`;
-    for (let i = 0; i < 5; i++) g += `<ellipse cx="0" cy="${-sz*0.55}" rx="${sz*0.42}" ry="${sz*0.58}" transform="rotate(${i*72})" fill="#F2C14E" stroke="#E0A93A" stroke-width=".6"/>`;
-    g += `<circle r="${sz*0.26}" fill="#E39B2E"/>`;
-    for (let i = 0; i < 8; i++) { const a = i * 45 * Math.PI / 180; g += `<line x1="0" y1="0" x2="${Math.cos(a)*sz*0.5}" y2="${Math.sin(a)*sz*0.5}" stroke="#B8651E" stroke-width=".7"/><circle cx="${Math.cos(a)*sz*0.52}" cy="${Math.sin(a)*sz*0.52}" r="1" fill="#9C4F16"/>`; }
+    for (let i = 0; i < 5; i++) { const a = i * 72 * Math.PI / 180; g += `<ellipse cx="${(Math.cos(a) * sz * .42).toFixed(1)}" cy="${(Math.sin(a) * sz * .42).toFixed(1)}" rx="${(sz * .5).toFixed(1)}" ry="${(sz * .42).toFixed(1)}" transform="rotate(${i * 72 + 90} ${(Math.cos(a) * sz * .42).toFixed(1)} ${(Math.sin(a) * sz * .42).toFixed(1)})" fill="${P.o}" stroke="${P.i}" stroke-width=".5"/>`; }
+    for (let i = 0; i < 4; i++) { const a = (i * 90 + 40) * Math.PI / 180; g += `<ellipse cx="${(Math.cos(a) * sz * .2).toFixed(1)}" cy="${(Math.sin(a) * sz * .2).toFixed(1)}" rx="${(sz * .34).toFixed(1)}" ry="${(sz * .28).toFixed(1)}" transform="rotate(${i * 90 + 130} ${(Math.cos(a) * sz * .2).toFixed(1)} ${(Math.sin(a) * sz * .2).toFixed(1)})" fill="${P.m}" stroke="${P.i}" stroke-width=".5"/>`; }
+    const k = sz * .3;
+    g += `<circle r="${(k).toFixed(1)}" fill="${P.i}"/>`;
+    g += `<path d="M0 ${(-k * .9).toFixed(1)} A${(k * .9).toFixed(1)} ${(k * .9).toFixed(1)} 0 1 1 ${(-k * .8).toFixed(1)} ${(k * .3).toFixed(1)} A${(k * .55).toFixed(1)} ${(k * .55).toFixed(1)} 0 1 1 ${(k * .35).toFixed(1)} ${(-k * .2).toFixed(1)} A${(k * .25).toFixed(1)} ${(k * .25).toFixed(1)} 0 1 1 0 0" fill="none" stroke="${P.c}" stroke-width="${Math.max(.7, sz * .06).toFixed(2)}" stroke-linecap="round"/>`;
     return g + "</g>";
   };
-  const twig = (x1, y1, cx, cy, x2, y2, w) => `<path d="M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}" stroke="#6B4A2E" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+  const bud = (x, y, sz, rot, P) => `<g transform="translate(${x} ${y}) rotate(${rot})"><path d="M0 ${-sz} C${sz * .7} ${-sz * .5} ${sz * .55} ${sz * .4} 0 ${sz * .5} C${-sz * .55} ${sz * .4} ${-sz * .7} ${-sz * .5} 0 ${-sz}Z" fill="${P.m}" stroke="${P.c}" stroke-width=".5"/><path d="M0 ${sz * .5} L${-sz * .55} ${-sz * .1} M0 ${sz * .5} L${sz * .55} ${-sz * .1}" stroke="#4E6E42" stroke-width="1.4" stroke-linecap="round"/></g>`;
+  const breath = (x, y) => { let g = ""; for (let i = 0; i < 4; i++) g += `<circle cx="${(x + (r() - .5) * 10).toFixed(1)}" cy="${(y + (r() - .5) * 10).toFixed(1)}" r="${(1.2 + r() * 1.1).toFixed(1)}" fill="#FFFDF8" stroke="#E6DCCB" stroke-width=".4"/>`; return g; };
+  const twig = (x1, y1, cx, cy, x2, y2, w) => `<path d="M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}" stroke="#5E7A4A" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
   const q = (t, x1, y1, cx, cy, x2, y2) => [(1-t)*(1-t)*x1 + 2*(1-t)*t*cx + t*t*x2, (1-t)*(1-t)*y1 + 2*(1-t)*t*cy + t*t*y2];
+  const pick = () => { const v = r(); return v < .5 ? PAL[0] : v < .78 ? PAL[2] : PAL[1]; };
   const arms = [[16,16,90,4,214,22],[16,16,4,90,22,214]];
-  let leaves = "", flowers = "", wood = "";
+  let leaves = "", flowers = "", wood = "", dots = "";
   arms.forEach(A => {
-    wood += twig(...A, 3);
-    for (let t = .08; t < 1; t += .07) {
-      const [x, y] = q(t, ...A), z = 15 - t * 9;
-      leaves += leaf(x + (r() - .5) * 18, y + (r() - .5) * 18, r() * 180, 8 + r() * 6);
-      if (r() < .78) flowers += t > .85 ? `<ellipse cx="${x}" cy="${y}" rx="3.2" ry="4.4" fill="#E8B23E" transform="rotate(${r()*90} ${x} ${y})"/>` : flower(x + (r() - .5) * 14, y + (r() - .5) * 14, z * (.8 + r() * .35), r() * 72);
+    wood += twig(...A, 2.2);
+    for (let t = .12; t < 1; t += .075) {
+      const [x, y] = q(t, ...A), z = 20 - t * 11;
+      leaves += leaf(x + (r() - .5) * 22, y + (r() - .5) * 22, r() * 180, 8 + r() * 6);
+      if (r() < .55) dots += breath(x + (r() - .5) * 22, y + (r() - .5) * 22);
+      if (r() < .8) flowers += t > .8 ? bud(x, y, 5 + r() * 2, r() * 360, pick()) : rose(x + (r() - .5) * 12, y + (r() - .5) * 12, z * (.85 + r() * .3), r() * 72, pick());
     }
-    const [mx, my] = q(.45, ...A); wood += twig(mx, my, mx + 20, my + 16, mx + 34, my + 34, 1.6);
-    flowers += flower(mx + 34, my + 34, 8, r() * 72);
+    const [mx, my] = q(.45, ...A); wood += twig(mx, my, mx + 20, my + 16, mx + 34, my + 34, 1.3);
+    flowers += bud(mx + 34, my + 34, 6, 135, PAL[1]);
   });
-  const svg = wood + leaves + flower(18, 18, 18, 10) + flowers;
+  const svg = wood + leaves + dots + flowers + rose(54, 17, 14, 40, PAL[2]) + rose(17, 54, 14, 70, PAL[2]) + rose(44, 44, 10, 20, PAL[1]) + rose(25, 25, 25, 10, PAL[0]);
   document.querySelectorAll(".wreath").forEach(el => el.innerHTML = svg);
 })();
 
@@ -731,21 +745,24 @@ const picks = $("picks");
   d.innerHTML = `<input type="checkbox" id="pick-${k}" value="${k}"><label for="pick-${k}"><span></span><small></small></label>`;
   d.querySelector("span").textContent = e ? `${e.name} · ${e.tag}` : L("Rất tiếc, mình bận", "Sorry, I can't make it");
   if (e) { const p = parts(e.iso); d.querySelector("small").textContent = EN ? `${MON_EN[p.m-1].slice(0,3)} ${p.d}` : `${pad(p.d)}/${pad(p.m)}`; }
-  if (MODE.main.includes(k)) d.querySelector("input").checked = true;
   picks.appendChild(d);
 });
 picks.addEventListener("change", ev => {
   const none = $("pick-none");
   if (ev.target === none && none.checked) picks.querySelectorAll("input").forEach(x => { if (x !== none) x.checked = false; });
   else if (ev.target !== none && ev.target.checked) none.checked = false;
+  /* không đi thì không cần chọn số người */
+  $("count-wrap").hidden = none.checked; if (none.checked) form.count.value = "";
 });
 const form = $("rsvp-form");
-if (GUEST) { form.name.value = GUEST.self || GUEST.name; form.count.value = String(GUEST.n); if (!EN && GUEST.id) form.side.value = GUEST.id[0] === "v" ? "Nhà gái" : "Nhà trai"; }
+if (GUEST) { form.name.value = GUEST.self || GUEST.name; if (!EN && GUEST.id) form.side.value = GUEST.id[0] === "v" ? "Nhà gái" : "Nhà trai"; }
 form.addEventListener("submit", e => {
   e.preventDefault();
   const name = form.name.value.trim();
   if (!name) { form.name.focus(); toast(L("Bạn nhập tên giúp mình nhé", "Please enter your name")); return; }
   const chosen = [...picks.querySelectorAll("input:checked")].map(x => x.value).filter(k => k !== "none"), yes = chosen.length > 0, wish = form.wish.value.trim();
+  if (!yes && !$("pick-none").checked) { $("picks-title").scrollIntoView({ behavior: "smooth", block: "center" }); toast(L("Bạn chọn giúp mình sẽ đến dự buổi nào nhé", "Please choose which event you'll attend")); return; }
+  if (yes && !form.count.value) { form.count.focus(); toast(L("Bạn chọn số người đi giúp mình nhé", "Please choose how many guests")); return; }
   const evl = k => { const e = INFO.events[k], p = parts(e.iso); return `• ${e.name}, ${e.tag} (${pad(p.d)}.${pad(p.m)}.${p.y})`; };
   const lines = EN
     ? [`Hi ${INFO.groom} & ${INFO.bride}, it's ${name}.`, yes ? `I'll be there (${form.count.value} ${form.count.value === "1" ? "guest" : "guests"}):\n` + chosen.map(evl).join("\n") : "Sorry, I won't be able to make it."]
@@ -760,9 +777,18 @@ form.addEventListener("submit", e => {
     const btn = form.querySelector("button[type=submit]"); btn.disabled = true;
     const body = new URLSearchParams({ version: MODE_KEY + "-phongbi" + (GUEST && GUEST.id ? "-" + GUEST.id : ""), name, attend: yes ? "yes" : "no", count: yes ? form.count.value : "0", side: EN ? "" : form.side.value, wish });
     chosen.forEach(k => body.set(k, "1"));
-    fetch(INFO.rsvpEndpoint, { method: "POST", mode: "no-cors", body })
-      .then(() => { $("rsvp-sent").hidden = false; toast(L("Đã gửi phản hồi", "RSVP sent")); }).catch(() => { $("rsvp-fail").hidden = false; }).finally(() => { btn.disabled = false; });
+    /* cập nhật thẳng vào Sổ khách mời (theo mã khách trong link thiệp) */
+    const book = GUEST && GUEST.id
+      ? fetch("/api/sk/rsvp", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ gid: GUEST.id, mode: MODE_KEY, name, events: chosen, count: yes ? +form.count.value : 0, side: EN ? "" : form.side.value, wish }) }).then(r => r.ok).catch(() => false)
+      : Promise.resolve(false);
+    const sheet = fetch(INFO.rsvpEndpoint, { method: "POST", mode: "no-cors", body }).then(() => true, () => false);
+    Promise.all([sheet, book]).then(([a, b]) => {
+      if (a || b) { $("rsvp-sent").hidden = false; toast(L("Đã gửi phản hồi", "RSVP sent")); } else $("rsvp-fail").hidden = false;
+      $("rsvp-result").scrollIntoView({ behavior: "smooth", block: "center" });
+      if (!yes) setTimeout(() => $("gift").scrollIntoView({ behavior: "smooth", block: "start" }), 1600);
+    }).finally(() => { btn.disabled = false; });
   }
+  else if (!yes) setTimeout(() => $("gift").scrollIntoView({ behavior: "smooth", block: "start" }), 2200);
 });
 $("rsvp-copy").onclick = () => copy($("rsvp-text").textContent);
 function copy(t){ (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast(L("Đã sao chép", "Copied")), () => toast(t)); }

@@ -35,6 +35,38 @@ async function login(DB, request) {
   return J({ token, user });
 }
 
+/* Khách gửi xác nhận từ thiệp cá nhân hoá: cập nhật trạng thái của đúng khách đó trong sổ (không cần đăng nhập). */
+async function rsvp(DB, request) {
+  const now = Date.now();
+  await DB.prepare("DELETE FROM rlog WHERE ts < ?").bind(now - 3600e3).run();
+  const c = await DB.prepare("SELECT count(*) AS n FROM rlog").first();
+  if (c.n >= 300) return J({ error: "busy" }, 429);
+  const txt = await request.text();
+  if (txt.length > 4000) return J({ error: "too_big" }, 413);
+  let b; try { b = JSON.parse(txt); } catch { return J({ error: "bad_json" }, 400); }
+  const gid = String(b.gid || "");
+  if (!/^[A-Za-z0-9_-]{1,48}$/.test(gid)) return J({ error: "bad_id" }, 400);
+  const id = "guests/" + gid;
+  const cur = await DB.prepare("SELECT deleted FROM docs WHERE id = ?").bind(id).first();
+  if (!cur || cur.deleted) return J({ error: "unknown_guest" }, 404);
+  await DB.prepare("INSERT INTO rlog (ts) VALUES (?)").bind(now).run();
+  const events = [].concat(b.events || []).map(String).filter(k => ["sg", "nhagai", "nhatrai"].includes(k));
+  const sg = events.includes("sg"), que = events.some(k => k !== "sg");
+  const status = !events.length ? "no" : sg && que ? "ca2" : sg ? "sg" : "que";
+  const resp = {
+    at: now, events,
+    name: String(b.name || "").slice(0, 80),
+    count: events.length ? Math.max(1, Math.min(10, parseInt(b.count, 10) || 1)) : 0,
+    wish: String(b.wish || "").slice(0, 600),
+    side: String(b.side || "").slice(0, 12),
+    mode: String(b.mode || "").slice(0, 8)
+  };
+  await DB.prepare(
+    "UPDATE docs SET data = json_patch(data, ?1), updated_by = 'thiệp', updated_at = max(updated_at + 1, ?2) WHERE id = ?3"
+  ).bind(JSON.stringify({ rsvp: status, resp, sent: true }), now, id).run();
+  return J({ ok: true, status });
+}
+
 export async function onRequest({ request, env, params }) {
   const DB = env.SK_DB;
   if (!DB) return J({ error: "no_db" }, 500);
@@ -42,6 +74,7 @@ export async function onRequest({ request, env, params }) {
   const path = [].concat(params.path || []).join("/");
 
   if (path === "login" && request.method === "POST") return login(DB, request);
+  if (path === "rsvp" && request.method === "POST") return rsvp(DB, request);
 
   const auth = request.headers.get("authorization") || "";
   const token = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";

@@ -1,0 +1,10 @@
+# Cấu hình Cloudflare Pages cho dự án thiep-phong-bi (thiep.dungnguyenanh.com)
+name = "thiep-phong-bi"
+pages_build_output_dir = "thiep"
+compatibility_date = "2026-11-01"
+
+# Sổ khách mời: dữ liệu khách nằm trong D1, không nằm trong repo
+[[d1_databases]]
+binding = "SK_DB"
+database_name = "so-khach"
+database_id = "cc058e4a-5e6b-47a9-bf7b-5d9a55a53e43"

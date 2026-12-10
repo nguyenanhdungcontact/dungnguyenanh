@@ -201,6 +201,11 @@ p{margin:0 0 14px}
 /* rsvp */
 form{text-align:left;margin-top:22px}
 #rsvp-form{position:relative;background:rgba(255,255,255,.5);border:1px solid #d8cbb3;box-shadow:0 12px 32px rgba(46,64,87,.10);padding:24px 18px 10px}
+.req::after{content:" *";color:#B4232F;letter-spacing:0}
+.f-err{color:#B4232F;font-size:12.5px;letter-spacing:0;text-transform:none;margin:-8px 0 14px}
+.bad input,.bad select{border-bottom-color:#B4232F;background:rgba(180,35,47,.05)}
+.picks.bad label{border-color:#B4232F}
+.r-req{font-size:11.5px;color:var(--ink-soft);margin:-6px 0 14px;text-align:right}
 #rsvp-form::before{content:"";position:absolute;inset:5px;border:1px solid rgba(168,123,44,.32);pointer-events:none}
 .r-badge{display:inline-block;margin-top:14px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
 .rsvp-fab{position:fixed;right:max(14px,calc(50% - 240px + 14px));bottom:calc(16px + env(safe-area-inset-bottom));z-index:41;display:inline-flex;align-items:center;gap:8px;padding:13px 18px;border-radius:99px;border:0;background:var(--ink);color:var(--paper);font:inherit;font-size:12px;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 10px 24px rgba(0,0,0,.28);cursor:pointer;transition:opacity .35s,transform .35s}
@@ -425,10 +430,11 @@ input:focus,select:focus,textarea:focus{border-bottom-color:var(--ink)}
   <p class="muted rv d2" id="r-sub" style="font-size:14px" data-en="Please fill in and send your RSVP so we can prepare everything for you.">Bạn nhớ điền và gửi xác nhận tham dự để chúng mình chuẩn bị thật chu đáo nhé!</p>
   <div class="r-badge rv d2" data-en="✦ Takes 30 seconds ✦">✦ Chỉ mất 30 giây ✦</div>
   <form id="rsvp-form" novalidate>
-    <label><span data-en="Your name">Tên của bạn</span><input name="name" autocomplete="name" placeholder="Ví dụ: Minh Anh" data-en-ph="e.g. Alex"></label>
-    <div class="picks-title" id="picks-title" data-en="I will attend">Bạn sẽ đến dự</div>
+    <div class="r-req" data-en="* required">* bắt buộc</div>
+    <label id="name-wrap"><span class="req" data-en="Your name">Tên của bạn</span><input name="name" autocomplete="name" placeholder="Ví dụ: Minh Anh" data-en-ph="e.g. Alex"></label>
+    <div class="picks-title req" id="picks-title" data-en="I will attend">Bạn sẽ đến dự</div>
     <div class="picks" id="picks"></div>
-    <label id="count-wrap"><span data-en="Guests (including you)">Số người (tính cả bạn)</span><select name="count"><option value="" data-en="Choose">Chọn số người</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+    <label id="count-wrap"><span class="req" data-en="Guests (including you)">Số người (tính cả bạn)</span><select name="count"><option value="" data-en="Choose">Chọn số người</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
     <label id="side-wrap">Bạn là khách của<select name="side"><option value="Nhà trai">Nhà trai</option><option value="Nhà gái">Nhà gái</option><option value="Cả hai">Cả hai bạn</option></select></label>
     <label><span data-en="Wishes for the couple">Lời chúc</span><textarea name="wish" rows="3" placeholder="Chúc hai bạn trăm năm hạnh phúc!" data-en-ph="Wishing you a lifetime of happiness!"></textarea></label>
     <div class="center"><button class="btn solid" type="submit" data-en="Send RSVP">Gửi xác nhận</button></div>
@@ -491,8 +497,8 @@ const INFO = {
     nhagai:  { tag: "Nhà gái", name: "Tiệc Vu Quy", time: "10:30", timeLabel: "Khai tiệc lúc 10:30",
                schedule: [["10:30", "Khai tiệc", "10:30 AM", "Lunch reception", "glass"]], note: "Tiệc trưa tại tư gia nhà gái, rất mong được đón tiếp!",
                iso: "2026-12-26", lunar: "Tức 18 tháng 11 năm Bính Ngọ", place: "Tư gia nhà gái", addr: "Cát Minh, Đề Gi, Gia Lai", map: "https://maps.app.goo.gl/qYnFizzdgsi4y99i8", cal: ["10:00", "13:30"], icon: "home" },
-    nhatrai: { tag: "Nhà trai", name: "Lễ Tân Hôn & Tiệc Cưới", time: "08:00", timeLabel: "Làm lễ lúc 8:00 · Đãi khách lúc 10:00",
-               schedule: [["08:00", "Lễ Tân Hôn", "8:00 AM", "Wedding ceremony", "rings"], ["10:00", "Đãi khách", "10:00 AM", "Lunch reception", "glass"]], note: "Lễ Tân Hôn và tiệc trưa tại tư gia nhà trai, rất mong được đón tiếp!",
+    nhatrai: { tag: "Nhà trai", name: "Lễ Tân Hôn & Tiệc Cưới", time: "08:00", timeLabel: "Làm lễ lúc 8:00 · Khai tiệc lúc 10:00",
+               schedule: [["08:00", "Lễ Tân Hôn", "8:00 AM", "Wedding ceremony", "rings"], ["10:00", "Khai tiệc", "10:00 AM", "Lunch reception", "glass"]], note: "Lễ Tân Hôn và tiệc trưa tại tư gia nhà trai, rất mong được đón tiếp!",
                iso: "2026-12-27", lunar: "Tức 19 tháng 11 năm Bính Ngọ", place: "Tư gia nhà trai", addr: "Chánh Hội, An Lương, Gia Lai", map: "https://maps.app.goo.gl/YLLszM2NspHUfPhN7", cal: ["09:30", "13:00"], icon: "rings" }
   },
   modes: {
@@ -798,10 +804,19 @@ if (GUEST) { form.name.value = GUEST.self || GUEST.name; if (!EN && GUEST.id) fo
 form.addEventListener("submit", e => {
   e.preventDefault();
   const name = form.name.value.trim();
-  if (!name) { form.name.focus(); toast(L("Bạn nhập tên giúp mình nhé", "Please enter your name")); return; }
   const chosen = [...picks.querySelectorAll("input:checked")].map(x => x.value).filter(k => k !== "none"), yes = chosen.length > 0, wish = form.wish.value.trim();
-  if (!yes && !$("pick-none").checked) { $("picks-title").scrollIntoView({ behavior: "smooth", block: "center" }); toast(L("Bạn chọn giúp mình sẽ đến dự buổi nào nhé", "Please choose which event you'll attend")); return; }
-  if (yes && !form.count.value) { form.count.focus(); toast(L("Bạn chọn số người đi giúp mình nhé", "Please choose how many guests")); return; }
+  /* 3 trường bắt buộc: tên, sẽ đến dự, số người (không đi thì không cần số người) */
+  form.querySelectorAll(".f-err").forEach(x => x.remove()); form.querySelectorAll(".bad").forEach(x => x.classList.remove("bad"));
+  const errs = [];
+  if (!name) errs.push([$("name-wrap"), L("Bạn nhập tên giúp mình nhé", "Please enter your name")]);
+  if (!yes && !$("pick-none").checked) errs.push([picks, L("Bạn chọn sẽ đến dự buổi nào nhé", "Please choose which event you'll attend")]);
+  if (yes && !form.count.value) errs.push([$("count-wrap"), L("Bạn chọn số người đi nhé", "Please choose how many guests")]);
+  if (errs.length) {
+    errs.forEach(([el, msg]) => { el.classList.add("bad"); const m = document.createElement("div"); m.className = "f-err"; m.textContent = msg; el.after(m); });
+    errs[0][0].scrollIntoView({ behavior: "smooth", block: "center" });
+    toast(errs.length > 1 ? L(`Còn ${errs.length} mục bắt buộc chưa điền`, `${errs.length} required fields missing`) : errs[0][1]);
+    return;
+  }
   const evl = k => { const e = INFO.events[k], p = parts(e.iso); return `• ${e.name}, ${e.tag} (${pad(p.d)}.${pad(p.m)}.${p.y})`; };
   const lines = EN
     ? [`Hi ${INFO.groom} & ${INFO.bride}, it's ${name}.`, yes ? `I'll be there (${form.count.value} ${form.count.value === "1" ? "guest" : "guests"}):\n` + chosen.map(evl).join("\n") : "Sorry, I won't be able to make it."]
@@ -830,6 +845,8 @@ form.addEventListener("submit", e => {
   else if (!yes) setTimeout(() => $("gift").scrollIntoView({ behavior: "smooth", block: "start" }), 2200);
 });
 $("rsvp-copy").onclick = () => copy($("rsvp-text").textContent);
+form.addEventListener("input", e => { const w = e.target.closest(".bad"); if (w) { w.classList.remove("bad"); const m = w.nextElementSibling; if (m && m.classList.contains("f-err")) m.remove(); } });
+form.addEventListener("change", e => { const w = e.target.closest(".bad"); if (w) { w.classList.remove("bad"); const m = w.nextElementSibling; if (m && m.classList.contains("f-err")) m.remove(); } });
 /* nút "Xác nhận tham dự" nổi góc phải dưới: luôn thấy khi xem thiệp, ẩn khi đang ở form hoặc đã gửi */
 const fab = $("rsvp-fab"), doneKey = "rsvp-done-" + ((GUEST && GUEST.id) || MODE_KEY);
 let atForm = false, rsvpDone = false; try { rsvpDone = localStorage.getItem(doneKey) === "1"; } catch (e) {}

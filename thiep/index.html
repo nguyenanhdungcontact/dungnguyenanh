@@ -128,7 +128,7 @@ p{margin:0 0 14px}
   box-shadow:0 10px 30px rgba(46,64,87,.12)}
 .tileframe .in{background:var(--paper) var(--grain);padding:40px 20px 34px;text-align:center;position:relative}
 .tileframe .in::before{content:"";position:absolute;inset:6px;border:1px solid #d8cbb3;pointer-events:none}
-.wreath{position:absolute;pointer-events:none;z-index:3}
+.wreath{position:absolute;pointer-events:none;z-index:3;overflow:visible}
 .wreath.w-tl{left:-22px;top:-22px;width:230px}
 .wreath.w-br{right:-22px;bottom:-22px;width:230px;transform:rotate(180deg)}
 .cd-days{font-family:var(--display);font-size:84px;line-height:1;font-weight:500;color:var(--ink);font-variant-numeric:lining-nums}
@@ -635,7 +635,8 @@ $("zl-g").href = "https://zalo.me/" + INFO.groomPhone.replace(/\s/g, ""); $("zl-
     flowers += bud(mx + 34, my + 34, 6, 135, PAL[1]);
   });
   const svg = wood + leaves + dots + flowers + rose(54, 17, 14, 40, PAL[2]) + rose(17, 54, 14, 70, PAL[2]) + rose(44, 44, 10, 20, PAL[1]) + rose(25, 25, 25, 10, PAL[0]);
-  document.querySelectorAll(".wreath").forEach(el => el.innerHTML = svg);
+  /* dời vào trong khung vẽ để hoa ở mép không bị cắt */
+  document.querySelectorAll(".wreath").forEach(el => el.innerHTML = `<g transform="translate(14 14)">${svg}</g>`);
 })();
 
 /* month calendar */

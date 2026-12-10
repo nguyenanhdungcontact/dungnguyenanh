@@ -477,8 +477,12 @@ const INFO = {
                schedule: [["17:30", "Đón khách", "5:30 PM", "Reception", "glass"], ["~17:50", "Ngắm hoàng hôn", "~5:50 PM", "Sunset", "sun"], ["18:30", "Làm lễ & khai tiệc", "6:30 PM", "Ceremony & dinner", "rings"]],
                note: "Đến sớm cùng ngắm hoàng hôn và chụp ảnh với cô dâu chú rể nhé!", noteEn: "Come early to watch the sunset and take photos with the bride and groom!",
                iso: "2027-01-16", lunar: "Tức 09 tháng 12 năm Bính Ngọ", place: "Maison De Charme", addr: "Sảnh Pansy (sân thượng) · 793/57/16 Trần Xuân Soạn, P. Tân Hưng (Q.7), TP. Hồ Chí Minh", map: "https://maps.app.goo.gl/Y4ZwXMVZ9pRiFdXr7" },
-    nhagai:  { tag: "Nhà gái", name: "Lễ Vu Quy & Tiệc Cưới", time: "Đang cập nhật", iso: "2026-12-26", lunar: "Tức 18 tháng 11 năm Bính Ngọ", place: "Tư gia nhà gái", addr: "Cát Minh, Đề Gi, Bình Định", icon: "home" },
-    nhatrai: { tag: "Nhà trai", name: "Lễ Tân Hôn & Tiệc Cưới", time: "Đang cập nhật", timeText: "Rước dâu buổi sáng · tiệc trưa (giờ cụ thể báo sau)", iso: "2026-12-27", lunar: "Tức 19 tháng 11 năm Bính Ngọ", place: "Tư gia nhà trai", addr: "Mỹ Cát, An Lương, Bình Định", icon: "rings" }
+    nhagai:  { tag: "Nhà gái", name: "Tiệc Vu Quy", time: "10:30", timeLabel: "Khai tiệc lúc 10:30",
+               schedule: [["10:30", "Khai tiệc", "10:30 AM", "Lunch reception", "glass"]], note: "Tiệc trưa tại tư gia nhà gái, rất mong được đón tiếp!",
+               iso: "2026-12-26", lunar: "Tức 18 tháng 11 năm Bính Ngọ", place: "Tư gia nhà gái", addr: "Cát Minh, Đề Gi, Bình Định", icon: "home" },
+    nhatrai: { tag: "Nhà trai", name: "Lễ Tân Hôn & Tiệc Cưới", time: "08:00", timeLabel: "Làm lễ lúc 8:00 · Đãi khách lúc 10:00", calHours: 5,
+               schedule: [["08:00", "Lễ Tân Hôn", "8:00 AM", "Wedding ceremony", "rings"], ["10:00", "Đãi khách", "10:00 AM", "Lunch reception", "glass"]], note: "Lễ Tân Hôn và tiệc trưa tại tư gia nhà trai, rất mong được đón tiếp!",
+               iso: "2026-12-27", lunar: "Tức 19 tháng 11 năm Bính Ngọ", place: "Tư gia nhà trai", addr: "Mỹ Cát, An Lương, Bình Định", icon: "rings" }
   },
   modes: {
     sg:  { main: ["sg"], extra: ["nhagai", "nhatrai"], date: "2027-01-16", time: "17:30", eyebrow: "Trân trọng báo hỉ",
@@ -487,16 +491,16 @@ const INFO = {
            lead: "Tụi mình muốn mời bạn chung vui trong một buổi tiệc báo hỉ thật ấm cúng ở Sài Gòn." },
     en:  { main: ["sg"], extra: [], date: "2027-01-16", time: "17:30", en: true, eyebrow: "Together with our families",
            lead: "We would love to celebrate this new chapter with you in Saigon." },
-    que: { main: ["nhagai", "nhatrai"], extra: [], date: "2026-12-27", eyebrow: "Trân trọng báo tin",
+    que: { main: ["nhagai", "nhatrai"], extra: [], date: "2026-12-27", time: "08:00", eyebrow: "Trân trọng báo tin",
            lead: "Thật vui nếu bạn có mặt trong ngày chúng mình về chung một nhà." },
     /* theo bên mời: khách nhà trai chỉ thấy 27/12, khách nhà gái chỉ thấy 26/12 */
     sgt: { main: ["sg"], extra: ["nhatrai"], date: "2027-01-16", time: "17:30", eyebrow: "Trân trọng báo hỉ",
            lead: "Sau lễ cưới ở quê, tụi mình muốn mời bạn bè ở Sài Gòn một buổi tiệc thật ấm cúng để chung vui." },
     sgg: { main: ["sg"], extra: ["nhagai"], date: "2027-01-16", time: "17:30", eyebrow: "Trân trọng báo hỉ",
            lead: "Sau lễ cưới ở quê, tụi mình muốn mời bạn bè ở Sài Gòn một buổi tiệc thật ấm cúng để chung vui." },
-    quet: { main: ["nhatrai"], extra: [], date: "2026-12-27", eyebrow: "Trân trọng báo tin",
+    quet: { main: ["nhatrai"], extra: [], date: "2026-12-27", time: "08:00", eyebrow: "Trân trọng báo tin",
            lead: "Thật vui nếu bạn có mặt trong ngày chúng mình về chung một nhà." },
-    queg: { main: ["nhagai"], extra: [], date: "2026-12-26", eyebrow: "Trân trọng báo tin",
+    queg: { main: ["nhagai"], extra: [], date: "2026-12-26", time: "10:30", eyebrow: "Trân trọng báo tin",
            lead: "Thật vui nếu bạn có mặt trong ngày chúng mình về chung một nhà." }
   },
   gifts: [
@@ -688,12 +692,12 @@ function gcal(e){
   const p = parts(e.iso), ymd = d => `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}`;
   let dates;
   if (/^\d{1,2}:\d{2}$/.test(e.time)) {
-    const [h, mi] = e.time.split(":").map(Number), s = new Date(Date.UTC(p.y, p.m - 1, p.d, h - 7, mi)), en = new Date(s.getTime() + 4.5 * 3600e3);
+    const [h, mi] = e.time.split(":").map(Number), s = new Date(Date.UTC(p.y, p.m - 1, p.d, h - 7, mi)), en = new Date(s.getTime() + (e.calHours || 4.5) * 3600e3);
     const f = d => d.toISOString().replace(/\.\d{3}/, "").replace(/[-:]/g, "");
     dates = f(s) + "/" + f(en);
   } else dates = ymd(new Date(Date.UTC(p.y, p.m - 1, p.d))) + "/" + ymd(new Date(Date.UTC(p.y, p.m - 1, p.d + 1)));
   const title = `${e.name} · ${INFO.groom} & ${INFO.bride}`;
-  const det = /\d/.test(e.time) ? L("Đón khách lúc ", "Guests welcome from ") + e.time : L("Giờ cụ thể sẽ báo sau", "Time to be announced");
+  const det = e.timeLabel && !EN ? e.timeLabel : /\d/.test(e.time) ? L("Đón khách lúc ", "Guests welcome from ") + e.time : L("Giờ cụ thể sẽ báo sau", "Time to be announced");
   return "https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=Asia/Ho_Chi_Minh&text=" + encodeURIComponent(title) + "&dates=" + dates + "&location=" + encodeURIComponent(`${e.place}, ${e.addr}`) + "&details=" + encodeURIComponent(det);
 }
 function renderEvents(keys, wrap, optional){
@@ -705,7 +709,7 @@ function renderEvents(keys, wrap, optional){
     d.querySelector("h3").textContent = e.name;
     d.querySelector(".date").textContent = evDate(e);
     d.querySelector(".lun").textContent = e.lunar || "";
-    d.querySelector(".time").textContent = /\d/.test(e.time) ? L("Đón khách lúc ", "Guests welcome from ") + (EN && e.schedule ? e.schedule[0][2] : e.time) : (e.timeText && !EN ? e.timeText : L("Giờ tổ chức: đang cập nhật", "Time: to be announced"));
+    d.querySelector(".time").textContent = e.timeLabel && !EN ? e.timeLabel : /\d/.test(e.time) ? L("Đón khách lúc ", "Guests welcome from ") + (EN && e.schedule ? e.schedule[0][2] : e.time) : (e.timeText && !EN ? e.timeText : L("Giờ tổ chức: đang cập nhật", "Time: to be announced"));
     d.querySelector(".place").textContent = e.place;
     d.querySelector(".addr").textContent = e.addr;
     d.querySelector("a").href = e.map || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(e.addr);
@@ -728,14 +732,16 @@ const ICON = {
 };
 (function(){
   let rows;
-  if (mainEv.schedule) rows = mainEv.schedule.map(r => [EN ? r[2] : r[0], EN ? r[3] : r[1], r[4]]);
-  else { rows = MODE.main.map(k => { const e = INFO.events[k], p = parts(e.iso); return [`${pad(p.d)}.${pad(p.m)}`, `${e.name} · ${e.tag}`, e.icon || "rings"]; });
+  if (MODE.main.length === 1 && mainEv.schedule) {
+    rows = mainEv.schedule.map(r => [EN ? r[2] : r[0], EN ? r[3] : r[1], r[4]]);
+    if (QUE) { const p = parts(mainEv.iso); $("day-title").textContent = `${mainEv.tag} · ${pad(p.d)}.${pad(p.m)}`; }
+  } else { rows = []; MODE.main.forEach(k => { const e = INFO.events[k], p = parts(e.iso); (e.schedule || [[e.time, e.name]]).forEach(r => rows.push([`${pad(p.d)}.${pad(p.m)} · ${r[0]}`, `${r[1]} · ${e.tag}`, r[4] || e.icon || "rings"])); });
          $("day-title").textContent = L("Lễ cưới ở quê", "Two days"); }
   $("tl").innerHTML = rows.map((r, i) => {
     const text = `<div class="t">${r[0]}</div><div class="n">${r[1]}</div>`;
     return `<div class="row rv"><div class="a">${i % 2 ? "" : text}</div><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${ICON[r[2]] || ICON.rings}</svg></div><div class="b">${i % 2 ? text : ""}</div></div>`;
   }).join("");
-  $("tl-note").textContent = mainEv.schedule ? (EN ? mainEv.noteEn : mainEv.note) : L("Giờ cụ thể sẽ được cập nhật sớm.", "Exact times coming soon.");
+  $("tl-note").textContent = MODE.main.length === 1 ? ((EN ? mainEv.noteEn : mainEv.note) || "") : "Tiệc ở tư gia hai bên, rất mong được đón tiếp!";
 })();
 
 /* album prints + lightbox */

@@ -229,7 +229,7 @@ const TPL=[
  {id:'que',name:'Mời về quê',use:'que',body:'{Loi_chao}, {lich_que} dương lịch này {xung} tổ chức đám cưới ở quê. {Xung} nhắn trước để mời {goi_va} sắp xếp về chung vui với gia đình tụi {xung} nhé. Thiệp giấy {xung} sẽ gửi sau, {xung} gửi trước {goi_kem} thiệp mời online: {link}'},
  {id:'en',name:'English (Sài Gòn)',use:'en',body:"Hi {ten}, we're getting married! We'd love to have you{kem_en} at our wedding reception in Saigon on the evening of Saturday, 16 Jan 2027 at Maison De Charme (District 7). A formal invitation will follow; here's an online one for now: {link}"}
 ];
-const DEF={lich:{queChong:'sáng 27/12',queVo:'ngày 26/12',sg:'chiều tối 16/01'},base:INV,rate:70,family:10,held:15,fx:'mix',templates:TPL};
+const DEF={lich:{queChong:'sáng 27/12',queVo:'trưa 26/12',sg:'chiều tối 16/01'},base:INV,rate:70,family:10,held:15,fx:'mix',templates:TPL};
 let CFG=JSON.parse(JSON.stringify(DEF)),cfgExists=false;
 const G=new Map();let loaded=false,canWrite=true,db=null;
 let me=ls('guest-me')||'';

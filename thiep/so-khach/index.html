@@ -125,19 +125,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 <style>
 .list{list-style:none;margin:0;padding:6px 0 100px}
-.g{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);position:relative}
+.g{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);position:relative}
 .g::before{content:"";position:absolute;left:-10px;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--sc)}
-.tick{width:40px;height:40px;border-radius:50%;border:2px dashed var(--line);background:transparent;color:transparent;font-weight:700;font-size:18px;transition:transform .2s}
+.tick{width:30px;height:30px;font-size:14px!important;border-radius:50%;border:2px dashed var(--line);background:transparent;color:transparent;font-weight:700;font-size:18px;transition:transform .2s}
 .tick.on{border:2px solid var(--ok);background:var(--ok);color:#fff}
 .tick:active{transform:scale(.85)}
 .main{background:none;border:0;text-align:left;padding:2px 0;display:block;width:100%}
-.nm{font-size:16px;line-height:1.3}
+.nm{font-size:14px;line-height:1.3}
 .nm b{font-weight:600}
 .nm .t{color:var(--muted)}
-.nm .pl{color:var(--muted);font-size:14px}
+.nm .pl{color:var(--muted);font-size:12px}
 .nm .st{color:var(--gold)}
 .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
-.tg{font-size:12px;border-radius:99px;padding:1px 8px;background:var(--wash);color:var(--muted);white-space:nowrap}
+.tg{font-size:11px;border-radius:99px;padding:1px 8px;background:var(--wash);color:var(--muted);white-space:nowrap}
 .tg.gr{background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold);font-weight:600}
 .tg.y{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok);font-weight:600}
 .tg.n{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn)}
@@ -145,8 +145,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tg.w{background:transparent;border:1px solid var(--line)}
 .send{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--lac);background:transparent;color:var(--lac);font-weight:600}
 .send.done{border-color:var(--line);color:var(--muted)}
-.g .inv{grid-column:2/4;display:flex;gap:6px;margin-top:-2px}
-.inv button{flex:1;min-height:32px;padding:0 6px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 13px/1 inherit;font-family:inherit;white-space:nowrap}
+.g .inv{display:flex;gap:4px}
+.inv button{min-width:38px;min-height:30px;padding:0 8px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 12px/1 inherit;font-family:inherit;white-space:nowrap}
 .inv button[aria-pressed="true"]{font-weight:700}
 .inv .i-sg[aria-pressed="true"]{background:var(--lac);border-color:var(--lac);color:var(--onlac)}
 .inv .i-que[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#fff}
@@ -363,10 +363,10 @@ function row(g){
   if(g.group)tags.push(`<span class="tg gr">${esc(g.group)}</span>`);
   if(g.lives)tags.push(`<span class="tg">${esc(lbl(LIVES,g.lives)||g.lives)}</span>`);
   if(r)tags.push(`<span class="tg ${r==='no'?'n':r==='maybe'?'':'y'}">${esc(lbl(RSVP,r))}</span>`);
-  if(g.resp)tags.push('<span class="tg y">✉ Trả lời qua thiệp</span>');
+  if(g.resp)tags.push('<span class="tg y" title="Khách tự trả lời qua thiệp">✉ qua thiệp</span>');
   if(g.paper)tags.push('<span class="tg w">Đã gửi thiệp giấy</span>');
   if(g.note)tags.push(`<span class="tg w">${esc(g.note.length>28?g.note.slice(0,28)+'…':g.note)}</span>`);
-  return `<li class="g" data-id="${esc(g.id)}" style="--sc:${g.side==='vo'?'var(--vo)':'var(--lac)'}"><button class="tick ${g.sent?'on':''}" data-a="sent" aria-label="${g.sent?'Bỏ đánh dấu đã nhắn':'Đánh dấu đã nhắn'}" aria-pressed="${!!g.sent}">✓</button><button class="main" data-a="open"><div class="nm">${g.title?`<span class="t">${esc(g.title)}</span> `:''}<b>${esc(g.name)}</b><span class="pl">${esc(pl)}${k?` + ${k} bé`:''}${(+g.n||1)>1?` · ${+g.n} người`:''}</span>${g.star?' <span class="st" title="Khả năng đến cao">★</span>':''}</div><div class="tags">${tags.join('')}</div></button><button class="send ${g.sent?'done':''}" data-a="copy">${g.sent?'Nhắn lại':'Mời'}</button><div class="inv" role="group" aria-label="Mời ở đâu">${INVITE.map(([v,l])=>`<button data-a="inv" data-v="${v}" class="i-${v}" aria-pressed="${(g.invite||'ask')===v}">${l}</button>`).join('')}</div></li>`;
+  return `<li class="g" data-id="${esc(g.id)}" style="--sc:${g.side==='vo'?'var(--vo)':'var(--lac)'}"><button class="tick ${g.sent?'on':''}" data-a="sent" aria-label="${g.sent?'Bỏ đánh dấu đã nhắn':'Đánh dấu đã nhắn'}" aria-pressed="${!!g.sent}">✓</button><button class="main" data-a="open"><div class="nm">${g.title?`<span class="t">${esc(g.title)}</span> `:''}<b>${esc(g.name)}</b><span class="pl">${esc(pl)}${k?` + ${k} bé`:''}${(+g.n||1)>1?` · ${+g.n} người`:''}</span>${g.star?' <span class="st" title="Khả năng đến cao">★</span>':''}</div><div class="tags">${tags.join('')}</div></button><div class="inv" role="group" aria-label="Mời ở đâu">${INVITE.map(([v,l])=>`<button data-a="inv" data-v="${v}" class="i-${v}" aria-pressed="${(g.invite||'ask')===v}" title="${l}">${{sg:'SG',que:'Quê',ask:'Hỏi'}[v]}</button>`).join('')}</div></li>`;
 }
 function renderList(){
   const a=visible();

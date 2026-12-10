@@ -145,6 +145,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tg.w{background:transparent;border:1px solid var(--line)}
 .send{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--lac);background:transparent;color:var(--lac);font-weight:600}
 .send.done{border-color:var(--line);color:var(--muted)}
+.g .inv{grid-column:2/4;display:flex;gap:6px;margin-top:-2px}
+.inv button{flex:1;min-height:32px;padding:0 6px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 13px/1 inherit;font-family:inherit;white-space:nowrap}
+.inv button[aria-pressed="true"]{font-weight:700}
+.inv .i-sg[aria-pressed="true"]{background:var(--lac);border-color:var(--lac);color:var(--onlac)}
+.inv .i-que[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#fff}
+.inv .i-ask[aria-pressed="true"]{border:1px dashed var(--gold);color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent)}
 .empty{text-align:center;color:var(--muted);padding:40px 0}
 </style>
 <div class="wrap"><ul class="list" id="list"><li class="empty">Đang tải…</li></ul></div>
@@ -227,7 +233,7 @@ const DEF={lich:{queChong:'sáng 27/12',queVo:'ngày 26/12',sg:'chiều tối 16
 let CFG=JSON.parse(JSON.stringify(DEF)),cfgExists=false;
 const G=new Map();let loaded=false,canWrite=true,db=null;
 let me=ls('guest-me')||'';
-const F={side:me||'all',st:'all',grp:'all',q:'',sort:ls('guest-sort')||'ord'};
+const F={side:me||'all',st:'all',grp:'all',inv:'all',q:'',sort:ls('guest-sort')||'ord'};
 const TITLES=['Anh','Chị','Em','Bạn','Sếp','Cô','Chú','Bác'];
 const PARTNERS=[['','Đi một mình'],['vợ','Vợ'],['chồng','Chồng'],['người yêu','Người yêu'],['+1','+1 bạn'],['?','Chưa biết']];
 const LIVES=[['HCM','HCM'],['BĐ','Bình Định'],['ĐN','Đà Nẵng'],['HN','Hà Nội'],['Khác','Khác'],['','Chưa rõ']];
@@ -344,7 +350,7 @@ let cfgT;function saveCfg(){clearTimeout(cfgT);cfgT=setTimeout(()=>{if(!db||!can
 function visible(){
   const s=F.q.trim().toLowerCase();
   let a=[...G.entries()].map(([id,g])=>Object.assign({id},g));
-  a=a.filter(g=>(F.side==='all'||g.side===F.side)&&(F.grp==='all'||(g.group||'')===F.grp));
+  a=a.filter(g=>(F.side==='all'||g.side===F.side)&&(F.grp==='all'||(g.group||'')===F.grp)&&(F.inv==='all'||(g.invite||'ask')===F.inv));
   const st={all:()=>1,unsent:g=>!g.sent,sent:g=>g.sent,yes:g=>['sg','que','ca2'].includes(g.rsvp),maybe:g=>g.rsvp==='maybe',no:g=>g.rsvp==='no',ask:g=>(g.invite||'ask')==='ask'&&!g.rsvp,star:g=>g.star,nolive:g=>!g.lives,notitle:g=>!g.title,paper:g=>!g.paper&&['sg','que','ca2'].includes(g.rsvp)}[F.st]||(()=>1);
   a=a.filter(st);
   if(s)a=a.filter(g=>[g.title,g.name,g.group,g.note,g.lives,cardName(g)].join(' ').toLowerCase().includes(s));
@@ -357,11 +363,10 @@ function row(g){
   if(g.group)tags.push(`<span class="tg gr">${esc(g.group)}</span>`);
   if(g.lives)tags.push(`<span class="tg">${esc(lbl(LIVES,g.lives)||g.lives)}</span>`);
   if(r)tags.push(`<span class="tg ${r==='no'?'n':r==='maybe'?'':'y'}">${esc(lbl(RSVP,r))}</span>`);
-  else tags.push(`<span class="tg ${(g.invite||'ask')==='ask'?'a':'w'}">${esc(lbl(INVITE,g.invite||'ask'))}</span>`);
   if(g.resp)tags.push('<span class="tg y">✉ Trả lời qua thiệp</span>');
   if(g.paper)tags.push('<span class="tg w">Đã gửi thiệp giấy</span>');
   if(g.note)tags.push(`<span class="tg w">${esc(g.note.length>28?g.note.slice(0,28)+'…':g.note)}</span>`);
-  return `<li class="g" data-id="${esc(g.id)}" style="--sc:${g.side==='vo'?'var(--vo)':'var(--lac)'}"><button class="tick ${g.sent?'on':''}" data-a="sent" aria-label="${g.sent?'Bỏ đánh dấu đã nhắn':'Đánh dấu đã nhắn'}" aria-pressed="${!!g.sent}">✓</button><button class="main" data-a="open"><div class="nm">${g.title?`<span class="t">${esc(g.title)}</span> `:''}<b>${esc(g.name)}</b><span class="pl">${esc(pl)}${k?` + ${k} bé`:''}${(+g.n||1)>1?` · ${+g.n} người`:''}</span>${g.star?' <span class="st" title="Khả năng đến cao">★</span>':''}</div><div class="tags">${tags.join('')}</div></button><button class="send ${g.sent?'done':''}" data-a="copy">${g.sent?'Nhắn lại':'Mời'}</button></li>`;
+  return `<li class="g" data-id="${esc(g.id)}" style="--sc:${g.side==='vo'?'var(--vo)':'var(--lac)'}"><button class="tick ${g.sent?'on':''}" data-a="sent" aria-label="${g.sent?'Bỏ đánh dấu đã nhắn':'Đánh dấu đã nhắn'}" aria-pressed="${!!g.sent}">✓</button><button class="main" data-a="open"><div class="nm">${g.title?`<span class="t">${esc(g.title)}</span> `:''}<b>${esc(g.name)}</b><span class="pl">${esc(pl)}${k?` + ${k} bé`:''}${(+g.n||1)>1?` · ${+g.n} người`:''}</span>${g.star?' <span class="st" title="Khả năng đến cao">★</span>':''}</div><div class="tags">${tags.join('')}</div></button><button class="send ${g.sent?'done':''}" data-a="copy">${g.sent?'Nhắn lại':'Mời'}</button><div class="inv" role="group" aria-label="Mời ở đâu">${INVITE.map(([v,l])=>`<button data-a="inv" data-v="${v}" class="i-${v}" aria-pressed="${(g.invite||'ask')===v}">${l}</button>`).join('')}</div></li>`;
 }
 function renderList(){
   const a=visible();
@@ -373,7 +378,7 @@ function renderFilters(){
   const all=[...G.values()],c=f=>all.filter(g=>(F.side==='all'||g.side===F.side)&&f(g)).length;
   const sides=[['all','Cả hai bên'],['chong','Khách anh'],['vo','Khách em']];
   const sts=[['all','Tất cả'],['unsent','Chưa nhắn',c(g=>!g.sent)],['sent','Đã nhắn',c(g=>g.sent)],['ask','Cần hỏi nơi',c(g=>(g.invite||'ask')==='ask'&&!g.rsvp)],['yes','Nhận lời',c(g=>['sg','que','ca2'].includes(g.rsvp))],['maybe','Chưa chắc',c(g=>g.rsvp==='maybe')],['no','Không đi',c(g=>g.rsvp==='no')],['star','★ Khả năng cao',c(g=>g.star)],['notitle','Thiếu danh xưng',c(g=>!g.title)],['nolive','Chưa rõ nơi ở',c(g=>!g.lives)],['paper','Cần gửi thiệp giấy',c(g=>!g.paper&&['sg','que','ca2'].includes(g.rsvp))]];
-  $('#fl').innerHTML=sides.map(s=>`<button data-side="${s[0]}" aria-pressed="${F.side===s[0]}">${s[1]}</button>`).join('')+'<span class="sep"></span>'+sts.map(s=>`<button data-st="${s[0]}" aria-pressed="${F.st===s[0]}">${s[1]}${s[2]!=null?` <span class="tn">${s[2]}</span>`:''}</button>`).join('');
+  $('#fl').innerHTML=sides.map(s=>`<button data-side="${s[0]}" aria-pressed="${F.side===s[0]}">${s[1]}</button>`).join('')+'<span class="sep"></span>'+INVITE.map(([v,l])=>`<button data-inv="${v}" aria-pressed="${F.inv===v}">${l} <span class="tn">${c(g=>(g.invite||'ask')===v)}</span></button>`).join('')+'<span class="sep"></span>'+sts.map(s=>`<button data-st="${s[0]}" aria-pressed="${F.st===s[0]}">${s[1]}${s[2]!=null?` <span class="tn">${s[2]}</span>`:''}</button>`).join('');
   $('#sortBtn').textContent='Thứ tự: '+{ord:'gốc',name:'tên',grp:'nhóm',recent:'mới sửa'}[F.sort];
 }
 function renderSummary(){
@@ -559,11 +564,12 @@ async function bulkGo(){
 $('#list').addEventListener('click',async e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const li=b.closest('.g'),id=li&&li.dataset.id,g=G.get(id);if(!g)return;
   if(b.dataset.a==='open')return guestSheet(id);
+  if(b.dataset.a==='inv'){if(!canWrite)return toast('Bạn chỉ có quyền xem');const v=b.dataset.v;if((g.invite||'ask')===v)return;write(id,{invite:v});toast(`${g.title?g.title+' ':''}${g.name}: ${lbl(INVITE,v)}`+(v==='sg'?' (thiệp chỉ có tiệc SG)':v==='que'?` (thiệp lễ ${g.side==='vo'?'26/12':'27/12'})`:` (SG + lễ ${g.side==='vo'?'26/12':'27/12'} không bắt buộc)`));return}
   if(b.dataset.a==='sent'){if(!canWrite)return toast('Bạn chỉ có quyền xem');const v=!g.sent;const[x,y]=at(b);write(id,v?{sent:true,sentAt:Date.now()}:{sent:false});if(v){fx(x,y,30);milestone()}return}
   if(b.dataset.a==='copy'){const ok=await copy(compose(g));if(ok){const[x,y]=at(b);fx(x,y,20);toast(`Đã copy tin mời ${g.name}`,g.sent?null:'Đánh dấu đã nhắn',()=>{write(id,{sent:true,sentAt:Date.now()});fx(x,y,30);milestone()})}}
 });
 let lastMile=-1;function milestone(){const s=[...G.values()].filter(g=>g.sent).length;const m=Math.floor(s/10);if(m>lastMile&&lastMile>=0&&s>0){rain(120);toast(`Tuyệt! Đã nhắn ${m*10} người rồi`)}lastMile=Math.max(lastMile,m)}
-$('#fl').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.side){F.side=b.dataset.side}if(b.dataset.st){F.st=b.dataset.st}render()};
+$('#fl').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.side){F.side=b.dataset.side}if(b.dataset.st){F.st=b.dataset.st}if(b.dataset.inv){F.inv=F.inv===b.dataset.inv?'all':b.dataset.inv}render()};
 $('#tiles').onclick=e=>{const b=e.target.closest('[data-grp]');if(!b)return;F.grp=F.grp===b.dataset.grp?'all':b.dataset.grp;render();document.querySelector('.bar').scrollIntoView({behavior:'smooth'})};
 $('#q').oninput=e=>{F.q=e.target.value;renderList()};
 $('#sortBtn').onclick=()=>{const o=['ord','name','grp','recent'];F.sort=o[(o.indexOf(F.sort)+1)%o.length];ls('guest-sort',F.sort);render()};

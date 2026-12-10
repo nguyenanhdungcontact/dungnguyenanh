@@ -595,48 +595,67 @@ $("ph-g").textContent = INFO.groomPhone; $("ph-g").href = "tel:" + INFO.groomPho
 $("ph-b").textContent = INFO.bridePhone; $("ph-b").href = "tel:" + INFO.bridePhone.replace(/\s/g, "");
 $("zl-g").href = "https://zalo.me/" + INFO.groomPhone.replace(/\s/g, ""); $("zl-b").href = "https://zalo.me/" + INFO.bridePhone.replace(/\s/g, "");
 
-/* rose wreath (hồng phấn, hồng đậm, kem) with buds, leaves and baby's breath; drawn once, reused in two corners */
+/* rose wreath (hồng phấn, hồng đậm, kem) with buds, leaves and baby's breath.
+   Each corner gets its own seed so the two corners are not mirror copies; side sprigs grow along the frame,
+   different lengths and gentle curves, and never reach into the text. */
 (function(){
-  let s = 11; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
   const PAL = [
     { o: "#F6CFD0", m: "#EDAAB0", i: "#D9818E", c: "#B85A6B" },  /* hồng phấn */
     { o: "#E99AA5", m: "#DA7787", i: "#C2576B", c: "#9E3B52" },  /* hồng đậm */
     { o: "#FBF0E2", m: "#F3DFC8", i: "#E2C3A0", c: "#C79E78" }   /* kem */
   ];
-  const leaf = (x, y, a, l) => {
-    const c = r() > .5 ? "#5F8150" : "#4E6E42";
-    return `<g transform="rotate(${a} ${x} ${y})"><path d="M${x - l} ${y} Q${x} ${y - l * .62} ${x + l} ${y} Q${x} ${y + l * .62} ${x - l} ${y}Z" fill="${c}" opacity=".95"/><path d="M${x - l * .8} ${y} L${x + l * .85} ${y}" stroke="#3E5A34" stroke-width=".6" opacity=".6"/></g>`;
-  };
-  const rose = (x, y, sz, rot, P) => {
-    let g = `<g transform="translate(${x} ${y}) rotate(${rot})">`;
-    for (let i = 0; i < 5; i++) { const a = i * 72 * Math.PI / 180; g += `<ellipse cx="${(Math.cos(a) * sz * .42).toFixed(1)}" cy="${(Math.sin(a) * sz * .42).toFixed(1)}" rx="${(sz * .5).toFixed(1)}" ry="${(sz * .42).toFixed(1)}" transform="rotate(${i * 72 + 90} ${(Math.cos(a) * sz * .42).toFixed(1)} ${(Math.sin(a) * sz * .42).toFixed(1)})" fill="${P.o}" stroke="${P.i}" stroke-width=".5"/>`; }
-    for (let i = 0; i < 4; i++) { const a = (i * 90 + 40) * Math.PI / 180; g += `<ellipse cx="${(Math.cos(a) * sz * .2).toFixed(1)}" cy="${(Math.sin(a) * sz * .2).toFixed(1)}" rx="${(sz * .34).toFixed(1)}" ry="${(sz * .28).toFixed(1)}" transform="rotate(${i * 90 + 130} ${(Math.cos(a) * sz * .2).toFixed(1)} ${(Math.sin(a) * sz * .2).toFixed(1)})" fill="${P.m}" stroke="${P.i}" stroke-width=".5"/>`; }
-    const k = sz * .3;
-    g += `<circle r="${(k).toFixed(1)}" fill="${P.i}"/>`;
-    g += `<path d="M0 ${(-k * .9).toFixed(1)} A${(k * .9).toFixed(1)} ${(k * .9).toFixed(1)} 0 1 1 ${(-k * .8).toFixed(1)} ${(k * .3).toFixed(1)} A${(k * .55).toFixed(1)} ${(k * .55).toFixed(1)} 0 1 1 ${(k * .35).toFixed(1)} ${(-k * .2).toFixed(1)} A${(k * .25).toFixed(1)} ${(k * .25).toFixed(1)} 0 1 1 0 0" fill="none" stroke="${P.c}" stroke-width="${Math.max(.7, sz * .06).toFixed(2)}" stroke-linecap="round"/>`;
-    return g + "</g>";
-  };
-  const bud = (x, y, sz, rot, P) => `<g transform="translate(${x} ${y}) rotate(${rot})"><path d="M0 ${-sz} C${sz * .7} ${-sz * .5} ${sz * .55} ${sz * .4} 0 ${sz * .5} C${-sz * .55} ${sz * .4} ${-sz * .7} ${-sz * .5} 0 ${-sz}Z" fill="${P.m}" stroke="${P.c}" stroke-width=".5"/><path d="M0 ${sz * .5} L${-sz * .55} ${-sz * .1} M0 ${sz * .5} L${sz * .55} ${-sz * .1}" stroke="#4E6E42" stroke-width="1.4" stroke-linecap="round"/></g>`;
-  const breath = (x, y) => { let g = ""; for (let i = 0; i < 4; i++) g += `<circle cx="${(x + (r() - .5) * 10).toFixed(1)}" cy="${(y + (r() - .5) * 10).toFixed(1)}" r="${(1.2 + r() * 1.1).toFixed(1)}" fill="#FFFDF8" stroke="#E6DCCB" stroke-width=".4"/>`; return g; };
-  const twig = (x1, y1, cx, cy, x2, y2, w) => `<path d="M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}" stroke="#5E7A4A" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
-  const q = (t, x1, y1, cx, cy, x2, y2) => [(1-t)*(1-t)*x1 + 2*(1-t)*t*cx + t*t*x2, (1-t)*(1-t)*y1 + 2*(1-t)*t*cy + t*t*y2];
-  const pick = () => { const v = r(); return v < .5 ? PAL[0] : v < .78 ? PAL[2] : PAL[1]; };
-  const arms = [[16,16,90,4,214,22],[16,16,4,90,22,214]];
-  let leaves = "", flowers = "", wood = "", dots = "";
-  arms.forEach(A => {
-    wood += twig(...A, 2.2);
-    for (let t = .12; t < 1; t += .075) {
-      const [x, y] = q(t, ...A), z = 20 - t * 11;
-      leaves += leaf(x + (r() - .5) * 22, y + (r() - .5) * 22, r() * 180, 8 + r() * 6);
-      if (r() < .55) dots += breath(x + (r() - .5) * 22, y + (r() - .5) * 22);
-      if (r() < .8) flowers += t > .8 ? bud(x, y, 5 + r() * 2, r() * 360, pick()) : rose(x + (r() - .5) * 12, y + (r() - .5) * 12, z * (.85 + r() * .3), r() * 72, pick());
-    }
-    const [mx, my] = q(.45, ...A); wood += twig(mx, my, mx + 20, my + 16, mx + 34, my + 34, 1.3);
-    flowers += bud(mx + 34, my + 34, 6, 135, PAL[1]);
-  });
-  const svg = wood + leaves + dots + flowers + rose(54, 17, 14, 40, PAL[2]) + rose(17, 54, 14, 70, PAL[2]) + rose(44, 44, 10, 20, PAL[1]) + rose(25, 25, 25, 10, PAL[0]);
-  /* dời vào trong khung vẽ để hoa ở mép không bị cắt */
-  document.querySelectorAll(".wreath").forEach(el => el.innerHTML = `<g transform="translate(14 14)">${svg}</g>`);
+  const f1 = n => n.toFixed(1);
+  function build(seed) {
+    let s = seed; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+    const pick = () => { const v = r(); return v < .5 ? PAL[0] : v < .78 ? PAL[2] : PAL[1]; };
+    const leaf = (x, y, a, l, c) => {
+      c = c || (r() > .5 ? "#5F8150" : "#4E6E42");
+      return `<g transform="rotate(${f1(a)} ${f1(x)} ${f1(y)})"><path d="M${f1(x - l)} ${f1(y)} Q${f1(x)} ${f1(y - l * .62)} ${f1(x + l)} ${f1(y)} Q${f1(x)} ${f1(y + l * .62)} ${f1(x - l)} ${f1(y)}Z" fill="${c}" opacity=".93"/><path d="M${f1(x - l * .8)} ${f1(y)} L${f1(x + l * .85)} ${f1(y)}" stroke="#3E5A34" stroke-width=".6" opacity=".55"/></g>`;
+    };
+    const rose = (x, y, sz, rot, P) => {
+      let g = `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(rot)})">`;
+      for (let i = 0; i < 5; i++) { const a = i * 72 * Math.PI / 180, cx = f1(Math.cos(a) * sz * .42), cy = f1(Math.sin(a) * sz * .42); g += `<ellipse cx="${cx}" cy="${cy}" rx="${f1(sz * .5)}" ry="${f1(sz * .42)}" transform="rotate(${i * 72 + 90} ${cx} ${cy})" fill="${P.o}" stroke="${P.i}" stroke-width=".5"/>`; }
+      for (let i = 0; i < 4; i++) { const a = (i * 90 + 40) * Math.PI / 180, cx = f1(Math.cos(a) * sz * .2), cy = f1(Math.sin(a) * sz * .2); g += `<ellipse cx="${cx}" cy="${cy}" rx="${f1(sz * .34)}" ry="${f1(sz * .28)}" transform="rotate(${i * 90 + 130} ${cx} ${cy})" fill="${P.m}" stroke="${P.i}" stroke-width=".5"/>`; }
+      const k = sz * .3;
+      g += `<circle r="${f1(k)}" fill="${P.i}"/><path d="M0 ${f1(-k * .9)} A${f1(k * .9)} ${f1(k * .9)} 0 1 1 ${f1(-k * .8)} ${f1(k * .3)} A${f1(k * .55)} ${f1(k * .55)} 0 1 1 ${f1(k * .35)} ${f1(-k * .2)} A${f1(k * .25)} ${f1(k * .25)} 0 1 1 0 0" fill="none" stroke="${P.c}" stroke-width="${Math.max(.7, sz * .06).toFixed(2)}" stroke-linecap="round"/>`;
+      return g + "</g>";
+    };
+    const bud = (x, y, sz, rot, P) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(rot)})"><path d="M0 ${f1(-sz)} C${f1(sz * .7)} ${f1(-sz * .5)} ${f1(sz * .55)} ${f1(sz * .4)} 0 ${f1(sz * .5)} C${f1(-sz * .55)} ${f1(sz * .4)} ${f1(-sz * .7)} ${f1(-sz * .5)} 0 ${f1(-sz)}Z" fill="${P.m}" stroke="${P.c}" stroke-width=".5"/><path d="M0 ${f1(sz * .5)} L${f1(-sz * .5)} ${f1(-sz * .05)} M0 ${f1(sz * .5)} L${f1(sz * .5)} ${f1(-sz * .05)}" stroke="#5F8150" stroke-width="1.1" stroke-linecap="round"/></g>`;
+    const breath = (x, y) => { let g = ""; for (let i = 0; i < 4; i++) g += `<circle cx="${f1(x + (r() - .5) * 10)}" cy="${f1(y + (r() - .5) * 10)}" r="${f1(1.1 + r() * 1.1)}" fill="#FFFDF8" stroke="#E6DCCB" stroke-width=".4"/>`; return g; };
+    const q = (t, x1, y1, cx, cy, x2, y2) => [(1-t)*(1-t)*x1 + 2*(1-t)*t*cx + t*t*x2, (1-t)*(1-t)*y1 + 2*(1-t)*t*cy + t*t*y2];
+    const dq = (t, x1, y1, cx, cy, x2, y2) => { const dx = 2*(1-t)*(cx-x1) + 2*t*(x2-cx), dy = 2*(1-t)*(cy-y1) + 2*t*(y2-cy), n = Math.hypot(dx, dy) || 1; return [dx / n, dy / n]; };
+    /* the two arms wander a little per corner */
+    const arms = [[16, 16, 90 + (r() - .5) * 30, 2 + r() * 6, 200 + r() * 22, 16 + r() * 10], [16, 16, 2 + r() * 6, 90 + (r() - .5) * 30, 16 + r() * 10, 200 + r() * 22]];
+    let leaves = "", flowers = "", wood = "", dots = "", sprigs = "";
+    arms.forEach((A, ai) => {
+      wood += `<path d="M${f1(A[0])} ${f1(A[1])} Q${f1(A[2])} ${f1(A[3])} ${f1(A[4])} ${f1(A[5])}" stroke="#6F8C5C" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+      for (let t = .12; t < 1; t += .065 + r() * .03) {
+        const [x, y] = q(t, ...A), z = 20 - t * 11;
+        leaves += leaf(x + (r() - .5) * 22, y + (r() - .5) * 22, r() * 180, 8 + r() * 6);
+        if (r() < .5) dots += breath(x + (r() - .5) * 22, y + (r() - .5) * 22);
+        if (r() < .78) flowers += t > .8 ? bud(x, y, 4.5 + r() * 2.5, r() * 360, pick()) : rose(x + (r() - .5) * 12, y + (r() - .5) * 12, z * (.8 + r() * .35), r() * 72, pick());
+      }
+      /* two loose sprigs per arm: they follow the frame, bend softly, and stay on the tile border */
+      [.26 + r() * .12, .55 + r() * .18].forEach(t => {
+        const [x0, y0] = q(t, ...A), [tx, ty] = dq(t, ...A);
+        let nx = -ty, ny = tx; if (nx + ny < 0) { nx = -nx; ny = -ny; }   /* normal pointing into the card */
+        const L = 14 + r() * 20, side = (r() - .55) * 14, bend = (r() - .5) * 14;
+        let ex = x0 + tx * L + nx * side, ey = y0 + ty * L + ny * side;
+        if (ai === 0) ey = Math.min(ey, 30); else ex = Math.min(ex, 30);   /* giữ cách xa chữ */
+        const cx = x0 + tx * L * .5 + nx * (side * .3 + bend), cy = y0 + ty * L * .5 + ny * (side * .3 + bend);
+        sprigs += `<path d="M${f1(x0)} ${f1(y0)} Q${f1(cx)} ${f1(cy)} ${f1(ex)} ${f1(ey)}" stroke="#6F8C5C" stroke-width="${f1(.9 + r() * .5)}" fill="none" stroke-linecap="round"/>`;
+        const ang = Math.atan2(ey - cy, ex - cx) * 180 / Math.PI;
+        const lt = .45 + r() * .2, lx = (1-lt)*(1-lt)*x0 + 2*(1-lt)*lt*cx + lt*lt*ex, ly = (1-lt)*(1-lt)*y0 + 2*(1-lt)*lt*cy + lt*lt*ey;
+        sprigs += leaf(lx + 3, ly + 2, ang + 35, 4 + r() * 2, "#6F8C5C");
+        if (r() < .6) sprigs += leaf(lx - 2, ly - 3, ang - 40, 3.5 + r() * 2, "#5F8150");
+        sprigs += r() < .6 ? bud(ex, ey, 3.8 + r() * 1.8, ang + 90, pick()) : rose(ex, ey, 6.5 + r() * 2.5, r() * 72, pick());
+      });
+    });
+    const corner = rose(54 + (r() - .5) * 6, 17, 13 + r() * 3, 40, PAL[2]) + rose(17, 54 + (r() - .5) * 6, 13 + r() * 3, 70, PAL[2]) + rose(43, 43, 9 + r() * 2, 20, PAL[1]) + rose(25, 25, 24 + r() * 3, 10, PAL[0]);
+    /* dời vào trong khung vẽ để hoa ở mép không bị cắt */
+    return `<g transform="translate(14 14)">${wood + sprigs + leaves + dots + flowers + corner}</g>`;
+  }
+  document.querySelectorAll(".wreath").forEach((el, i) => el.innerHTML = build([11, 4021][i] || 77));
 })();
 
 /* month calendar */

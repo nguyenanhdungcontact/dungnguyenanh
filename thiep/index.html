@@ -200,6 +200,15 @@ p{margin:0 0 14px}
 
 /* rsvp */
 form{text-align:left;margin-top:22px}
+#rsvp-form{position:relative;background:rgba(255,255,255,.5);border:1px solid #d8cbb3;box-shadow:0 12px 32px rgba(46,64,87,.10);padding:24px 18px 10px}
+#rsvp-form::before{content:"";position:absolute;inset:5px;border:1px solid rgba(168,123,44,.32);pointer-events:none}
+.r-badge{display:inline-block;margin-top:14px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.rsvp-fab{position:fixed;right:max(14px,calc(50% - 240px + 14px));bottom:calc(16px + env(safe-area-inset-bottom));z-index:41;display:inline-flex;align-items:center;gap:8px;padding:13px 18px;border-radius:99px;border:0;background:var(--ink);color:var(--paper);font:inherit;font-size:12px;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 10px 24px rgba(0,0,0,.28);cursor:pointer;transition:opacity .35s,transform .35s}
+.rsvp-fab svg{width:16px;height:16px}
+.rsvp-fab.off{opacity:0;transform:translateY(18px);pointer-events:none}
+.rsvp-fab.nudge{animation:fabnudge 1.6s ease 2}
+@keyframes fabnudge{0%,100%{transform:none}20%{transform:translateY(-5px)}40%{transform:none}55%{transform:translateY(-3px)}70%{transform:none}}
+body.fab-on .music{bottom:calc(76px + env(safe-area-inset-bottom))}
 label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:16px}
 input,select,textarea{display:block;width:100%;margin-top:7px;font:inherit;font-size:16px;letter-spacing:0;text-transform:none;color:var(--ink);background:rgba(255,255,255,.55);border:0;border-bottom:1px solid #cdbfa6;padding:10px 4px;border-radius:0;outline:none}
 input:focus,select:focus,textarea:focus{border-bottom-color:var(--ink)}
@@ -413,7 +422,8 @@ input:focus,select:focus,textarea:focus{border-bottom-color:var(--ink)}
 <section class="center" id="rsvp">
   <div class="eyebrow rv" data-en="RSVP">Xác nhận tham dự</div>
   <h2 class="rv d1" id="r-h" data-en="Will you come?">Bạn sẽ đến chứ?</h2>
-  <p class="muted rv d2" id="r-sub" style="font-size:14px" data-en="Let us know below so we can save you a seat.">Cho chúng mình biết để giữ chỗ cho bạn nhé.</p>
+  <p class="muted rv d2" id="r-sub" style="font-size:14px" data-en="Please fill in and send your RSVP so we can prepare everything for you.">Bạn nhớ điền và gửi xác nhận tham dự để chúng mình chuẩn bị thật chu đáo nhé!</p>
+  <div class="r-badge rv d2" data-en="✦ Takes 30 seconds ✦">✦ Chỉ mất 30 giây ✦</div>
   <form id="rsvp-form" novalidate>
     <label><span data-en="Your name">Tên của bạn</span><input name="name" autocomplete="name" placeholder="Ví dụ: Minh Anh" data-en-ph="e.g. Alex"></label>
     <div class="picks-title" id="picks-title" data-en="I will attend">Bạn sẽ đến dự</div>
@@ -461,6 +471,7 @@ input:focus,select:focus,textarea:focus{border-bottom-color:var(--ink)}
 <div class="lightbox" id="lb" hidden role="dialog" aria-modal="true"><button type="button" id="lb-x" aria-label="Đóng">✕</button><div><img id="lb-img" alt=""><div class="cap" id="lb-cap"></div></div></div>
 <audio id="bgm" src="music.mp3" loop preload="auto"></audio>
 <button class="music" id="music" type="button" aria-label="Bật/tắt nhạc: Lễ Đường – Kai Đinh" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.2"/><path d="M12 3a9 9 0 0 1 9 9" opacity=".5"/></svg></button>
+<button class="rsvp-fab off" id="rsvp-fab" type="button" aria-label="Xác nhận tham dự"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span data-en="RSVP">Xác nhận tham dự</span></button>
 <div class="toast" id="toast" hidden></div>
 
 <script>
@@ -577,7 +588,7 @@ if (GUEST && !EN && (GUEST.goi || GUEST.we)) {
   $("x-h").textContent = `Nếu ${G} về quê được`;
   $("x-note").textContent = `Không bắt buộc đâu ${/^tụi (em|con)$/.test(W) ? "ạ" : "nhé"}. Nếu ${G} sắp xếp được thì về quê chơi với ${W2}, vui lắm!`;
   $("r-h").textContent = `${cap(G)} sẽ đến chứ?`;
-  $("r-sub").textContent = `Cho ${W} biết để giữ chỗ cho ${G} ${/^tụi (em|con)$/.test(W) ? "ạ" : "nhé"}.`;
+  $("r-sub").textContent = `${cap(G)} nhớ điền và gửi xác nhận tham dự để ${W} chuẩn bị thật chu đáo ${/^tụi (em|con)$/.test(W) ? "ạ" : "nhé"}!`;
   $("rsvp-sent").textContent = `Cảm ơn ${G}! ${cap(W)} đã nhận được phản hồi.`;
   $("r-fail").textContent = `Lời nhắn đã được sao chép. ${cap(G)} bấm nút dưới để mở Zalo, dán và gửi cho ${W2} nhé!`;
   $("g-sub").textContent = `Sự hiện diện của ${G} là món quà quý nhất. Nếu không đến được, ${G} vẫn có thể gửi lời chúc qua đây.`;
@@ -811,7 +822,7 @@ form.addEventListener("submit", e => {
       : Promise.resolve(false);
     const sheet = fetch(INFO.rsvpEndpoint, { method: "POST", mode: "no-cors", body }).then(() => true, () => false);
     Promise.all([sheet, book]).then(([a, b]) => {
-      if (a || b) { $("rsvp-sent").hidden = false; toast(L("Đã gửi phản hồi", "RSVP sent")); } else $("rsvp-fail").hidden = false;
+      if (a || b) { $("rsvp-sent").hidden = false; toast(L("Đã gửi phản hồi", "RSVP sent")); markDone(); } else $("rsvp-fail").hidden = false;
       $("rsvp-result").scrollIntoView({ behavior: "smooth", block: "center" });
       if (!yes) setTimeout(() => $("gift").scrollIntoView({ behavior: "smooth", block: "start" }), 1600);
     }).finally(() => { btn.disabled = false; });
@@ -819,6 +830,15 @@ form.addEventListener("submit", e => {
   else if (!yes) setTimeout(() => $("gift").scrollIntoView({ behavior: "smooth", block: "start" }), 2200);
 });
 $("rsvp-copy").onclick = () => copy($("rsvp-text").textContent);
+/* nút "Xác nhận tham dự" nổi góc phải dưới: luôn thấy khi xem thiệp, ẩn khi đang ở form hoặc đã gửi */
+const fab = $("rsvp-fab"), doneKey = "rsvp-done-" + ((GUEST && GUEST.id) || MODE_KEY);
+let atForm = false, rsvpDone = false; try { rsvpDone = localStorage.getItem(doneKey) === "1"; } catch (e) {}
+function fabSync(){ const on = !document.documentElement.classList.contains("locked") && !atForm && !rsvpDone; fab.classList.toggle("off", !on); document.body.classList.toggle("fab-on", on); }
+new IntersectionObserver(es => { atForm = es[0].isIntersecting; fabSync(); }, { threshold: .12 }).observe($("rsvp"));
+new MutationObserver(fabSync).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+fab.onclick = () => $("rsvp").scrollIntoView({ behavior: "smooth", block: "start" });
+setTimeout(() => { if (!fab.classList.contains("off")) fab.classList.add("nudge"); }, 9000);
+function markDone(){ rsvpDone = true; try { localStorage.setItem(doneKey, "1"); } catch (e) {} fabSync(); }
 function copy(t){ (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast(L("Đã sao chép", "Copied")), () => toast(t)); }
 let tt; function toast(m){ const t = $("toast"); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 2200); }
 

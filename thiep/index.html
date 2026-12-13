@@ -339,9 +339,9 @@ input:focus,select:focus,textarea:focus{border-bottom-color:var(--ink)}
 <main id="main">
 <!-- HERO -->
 <section class="hero">
-  <img class="band" id="hero-first" src="hero-top.webp" alt="" width="1280" height="734">
-  <script>/* xem thử ảnh đầu thiệp khác: ?anh=a (cối xay gió) hoặc ?anh=b (khăn voan); không có thì dùng ảnh gốc */
-  (function(){var m={a:["hero-a.webp",1280,958],b:["hero-b.webp",1280,1600]},v=m[new URLSearchParams(location.search).get("anh")];
+  <img class="band" id="hero-first" src="hero-top.webp?v=2" alt="Cô dâu chú rể dưới cối xay gió" width="1280" height="938">
+  <script>/* xem thử ảnh đầu thiệp khác: ?anh=cu (ảnh cũ) hoặc ?anh=b (khăn voan); không có thì dùng ảnh chính */
+  (function(){var m={cu:["hero-top-cu.webp",1280,734],b:["hero-b.webp",1280,1600]},v=m[new URLSearchParams(location.search).get("anh")];
   if(v){var i=document.getElementById("hero-first");i.src=v[0];i.width=v[1];i.height=v[2];i.alt="Cô dâu chú rể";}})();</script>
   <div class="mid">
     <div class="eyebrow rv" id="eyebrow">Trân trọng báo hỉ</div>

@@ -125,7 +125,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 <style>
 .list{list-style:none;margin:0;padding:6px 0 100px}
-.g{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);position:relative}
+.g{display:grid;grid-template-columns:32px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);position:relative}
 .g::before{content:"";position:absolute;left:-10px;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--sc)}
 .tick{width:30px;height:30px;font-size:14px!important;border-radius:50%;border:2px dashed var(--line);background:transparent;color:transparent;font-weight:700;font-size:18px;transition:transform .2s}
 .tick.on{border:2px solid var(--ok);background:var(--ok);color:#fff}
@@ -146,6 +146,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .send{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--lac);background:transparent;color:var(--lac);font-weight:600}
 .send.done{border-color:var(--line);color:var(--muted)}
 .g .inv{display:flex;gap:4px}
+.pc{min-width:28px;height:28px;padding:0 7px;border-radius:99px;display:inline-grid;place-items:center;font:700 13px/1 inherit;font-family:inherit;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--sc) 13%,transparent);color:var(--sc);white-space:nowrap}
+.pc.cf{background:var(--sc);color:#fff}
+.pc.no{background:transparent;color:var(--muted);text-decoration:line-through;opacity:.6}
+.bk{margin-top:6px}.bkr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:13px;font-variant-numeric:tabular-nums}.bkr button{min-height:32px;padding:0 14px;border-radius:10px;border:1px solid var(--lac);background:transparent;color:var(--lac);font:600 13px/1 inherit;font-family:inherit}
+.pc i{font-style:normal;font-weight:500;font-size:11px;opacity:.8}
 .inv button{min-width:38px;min-height:30px;padding:0 8px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 12px/1 inherit;font-family:inherit;white-space:nowrap}
 .inv button[aria-pressed="true"]{font-weight:700}
 .inv .i-sg[aria-pressed="true"]{background:var(--lac);border-color:var(--lac);color:var(--onlac)}
@@ -358,6 +363,9 @@ function visible(){
   const cmp={ord:(x,y)=>(x.ord||0)-(y.ord||0),name:(x,y)=>(x.name||'').localeCompare(y.name||'','vi'),grp:(x,y)=>(x.group||'~').localeCompare(y.group||'~','vi')||(x.ord||0)-(y.ord||0),recent:(x,y)=>(y.updatedAt||0)-(x.updatedAt||0)}[F.sort];
   return a.sort(cmp);
 }
+/* tổng số người của dòng (chính + đi kèm + con; khách đã trả lời qua thiệp thì lấy số khách điền) */
+function pc(g){const n=party(g),no=g.rsvp==='no',cf=!no&&g.resp&&+g.resp.count>0,q=!cf&&g.partner==='?';
+  return `<span class="pc${no?' no':cf?' cf':''}" title="${no?'Không đến · ':''}${n} người${cf?' (khách đã xác nhận qua thiệp)':''}${q?' + có thể thêm 1':''}">${n}${q?'<i>+?</i>':''}</span>`}
 function row(g){
   const P=g.partner,k=+g.kids||0,pl=['vợ','chồng','người yêu','+1'].includes(P)?' + '+(P==='+1'?'1':P):P==='?'?' + ?':'';
   const r=g.rsvp,tags=[];
@@ -367,7 +375,7 @@ function row(g){
   if(g.resp)tags.push('<span class="tg y" title="Khách tự trả lời qua thiệp">✉ qua thiệp</span>');
   if(g.paper)tags.push('<span class="tg w">Đã gửi thiệp giấy</span>');
   if(g.note)tags.push(`<span class="tg w">${esc(g.note.length>28?g.note.slice(0,28)+'…':g.note)}</span>`);
-  return `<li class="g" data-id="${esc(g.id)}" style="--sc:${g.side==='vo'?'var(--vo)':'var(--lac)'}"><button class="tick ${g.sent?'on':''}" data-a="sent" aria-label="${g.sent?'Bỏ đánh dấu đã nhắn':'Đánh dấu đã nhắn'}" aria-pressed="${!!g.sent}">✓</button><button class="main" data-a="open"><div class="nm">${g.title?`<span class="t">${esc(g.title)}</span> `:''}<b>${esc(g.name)}</b><span class="pl">${esc(pl)}${k?` + ${k} bé`:''}${(+g.n||1)>1?` · ${+g.n} người`:''}</span>${g.star?' <span class="st" title="Khả năng đến cao">★</span>':''}</div><div class="tags">${tags.join('')}</div></button><div class="inv" role="group" aria-label="Mời ở đâu">${INVITE.map(([v,l])=>`<button data-a="inv" data-v="${v}" class="i-${v}" aria-pressed="${(g.invite||'ask')===v}" title="${l}">${{sg:'SG',que:'Quê',ask:'Hỏi'}[v]}</button>`).join('')}</div></li>`;
+  return `<li class="g" data-id="${esc(g.id)}" style="--sc:${g.side==='vo'?'var(--vo)':'var(--lac)'}"><button class="tick ${g.sent?'on':''}" data-a="sent" aria-label="${g.sent?'Bỏ đánh dấu đã nhắn':'Đánh dấu đã nhắn'}" aria-pressed="${!!g.sent}">✓</button><button class="main" data-a="open"><div class="nm">${g.title?`<span class="t">${esc(g.title)}</span> `:''}<b>${esc(g.name)}</b><span class="pl">${esc(pl)}${k?` + ${k} bé`:''}</span>${g.star?' <span class="st" title="Khả năng đến cao">★</span>':''}</div><div class="tags">${tags.join('')}</div></button>${pc(g)}<div class="inv" role="group" aria-label="Mời ở đâu">${INVITE.map(([v,l])=>`<button data-a="inv" data-v="${v}" class="i-${v}" aria-pressed="${(g.invite||'ask')===v}" title="${l}">${{sg:'SG',que:'Quê',ask:'Hỏi'}[v]}</button>`).join('')}</div></li>`;
 }
 function renderList(){
   const a=visible();
@@ -508,11 +516,28 @@ function settingsSheet(){
    <div class="f"><span>Mẫu tin nhắn</span><p class="help">Biến: <code>{loi_chao}</code> Hi anh Phúc / Dạ con chào chú Tư · <code>{chao}</code> anh Phúc · <code>{goi}</code> anh · <code>{ten}</code> Phúc · <code>{xung}</code> em · <code>{goi_kem}</code> anh chị · <code>{goi_va}</code> anh và chị · <code>{lich_que}</code> · <code>{lich_sg}</code> · <code>{link}</code> · <code>{ten_thiep}</code> · <code>{kem_en}</code> · <code>{nhe}</code> nhé / ạ (với cô chú bác) · <code>{nha}</code> nha / ạ. Viết hoa chữ đầu biến (<code>{Xung}</code>) để viết hoa đầu câu.</p></div>
    <div id="tps" class="fs">${ts.map((t,i)=>`<div class="tp" data-i="${i}"><input class="in" data-t="name" value="${esc(t.name)}" aria-label="Tên mẫu"><textarea class="in" data-t="body" rows="6" aria-label="Nội dung mẫu">${esc(t.body)}</textarea><div class="btns">${t.use?`<span class="help">Tự dùng khi: ${esc({ask:'mời “hỏi khách”',sg:'mời SG',que:'mời quê',en:'thiệp tiếng Anh'}[t.use]||t.use)}</span>`:`<button class="dg" data-a="tdel" data-i="${i}">Xoá mẫu</button>`}</div></div>`).join('')}</div>
    <div class="btns"><button class="gh" data-a="tadd">+ Thêm mẫu</button><button class="gh" data-a="treset">Khôi phục mẫu gốc</button></div>
+   <div class="f"><span>Sao lưu tự động</span><p class="help">Mỗi lần sổ khách thay đổi, dữ liệu được chép ngay sang một database riêng. Mỗi giờ giữ lại một bản: 14 ngày gần nhất giữ đủ từng giờ, cũ hơn giữ một bản mỗi ngày.</p><div id="bkList"><p class="help">Đang tải danh sách sao lưu…</p></div></div>
    <div class="f"><span>Máy này</span><p class="help">Đang đăng nhập: <b id="whoAmI"></b>. Máy này sẽ nhớ đăng nhập. Nếu là máy mượn, bấm đăng xuất.</p><div class="btns"><button class="dg" data-a="lock">Đăng xuất máy này</button></div></div>
   </div>`,'settings');
+  loadBackups();
   const w=$('#whoAmI');if(w)w.textContent=(getUser()==='KL'?'KL (Kiều Linh)':getUser()==='AD'?'AD (Anh Dũng)':getUser());
 }
+async function loadBackups(){
+  const el=$('#bkList');if(!el)return;
+  try{
+    const r=await fetch(API+'/backups',{headers:{authorization:'Bearer '+getTok()},cache:'no-store'});if(!r.ok)throw 0;
+    const b=((await r.json()).backups||[]).filter(x=>Number.isFinite(+x.ts));
+    if(!b.length){el.innerHTML='<p class="help">Chưa có bản nào. Bản đầu tiên được tạo ngay khi sổ khách có thay đổi.</p>';return}
+    const fmt=ms=>{const d=new Date(+ms+7*3600e3),z=n=>String(n).padStart(2,'0');return `${z(d.getUTCHours())}:${z(d.getUTCMinutes())} · ${z(d.getUTCDate())}/${z(d.getUTCMonth()+1)}`};
+    el.innerHTML=`<p class="help">Bản gần nhất: <b>${fmt(b[0].ts)}</b> · ${+b[0].n} khách · đang giữ ${b.length} bản.</p><div class="bk">${b.slice(0,8).map(x=>`<div class="bkr"><span>${fmt(x.ts)} · ${+x.n} khách</span><button class="gh" data-a="bkdl" data-h="${+x.hour}">Tải về</button></div>`).join('')}</div>`;
+  }catch(e){el.innerHTML='<p class="help">Chưa tải được danh sách sao lưu, thử mở lại sau nhé.</p>'}
+}
 function settingsClick(b){
+  if(b.dataset.a==='bkdl'){(async()=>{try{
+    const r=await fetch(API+'/backup/'+(+b.dataset.h),{headers:{authorization:'Bearer '+getTok()},cache:'no-store'});if(!r.ok)throw 0;
+    const name=((r.headers.get('content-disposition')||'').match(/filename="([^"]+)"/)||[])[1]||'so-khach.json';
+    const u=URL.createObjectURL(await r.blob()),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
+  }catch(e){toast('Chưa tải được bản sao lưu')}})();return}
   if(b.dataset.a==='lock'){fetch(API+'/logout',{method:'POST',headers:{authorization:'Bearer '+getTok()}}).catch(()=>{}).finally(()=>{clearTok();location.reload()});return}
   const ch=b.closest('.chips');
   if(ch&&ch.dataset.k==='fx'){CFG.fx=b.dataset.v;ch.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));saveCfg();const[x,y]=at(b);fx(x,y,30);return}

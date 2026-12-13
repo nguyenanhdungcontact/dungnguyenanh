@@ -10,6 +10,34 @@ const J = (o, status = 200) => new Response(JSON.stringify(o), {
 const ID = /^(guests\/[A-Za-z0-9_-]{1,48}|config\/main)$/;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
+/* ---------- Sao lưu tự động sang database riêng (binding SK_BAK) ----------
+   Mỗi lần sổ khách đổi, chép toàn bộ sang SK_BAK; mỗi giờ giữ 1 bản (bản mới nhất trong giờ đó).
+   14 ngày gần nhất giữ đủ từng giờ, cũ hơn chỉ giữ bản cuối mỗi ngày (giờ VN). */
+let lastCheck = 0;
+async function backup(env, why) {
+  const DB = env.SK_DB, B = env.SK_BAK;
+  if (!DB || !B) return;
+  try {
+    const m = await DB.prepare("SELECT max(updated_at) AS src FROM docs").first();
+    const src = (m && m.src) || 0;
+    const last = await B.prepare("SELECT src FROM snaps ORDER BY hour DESC LIMIT 1").first();
+    if (last && last.src >= src) return;               // chưa có gì mới so với bản gần nhất
+    const { results } = await DB.prepare("SELECT id, data, updated_at, deleted, updated_by FROM docs ORDER BY id").all();
+    const now = Date.now(), hour = Math.floor(now / 3600e3);
+    const n = results.filter(r => !r.deleted && r.id.startsWith("guests/")).length;
+    const data = JSON.stringify(results);
+    await B.prepare(
+      "INSERT INTO snaps (hour, ts, src, n, size, why, data) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7) " +
+      "ON CONFLICT(hour) DO UPDATE SET ts = excluded.ts, src = excluded.src, n = excluded.n, size = excluded.size, why = excluded.why, data = excluded.data " +
+      "WHERE excluded.src > snaps.src"
+    ).bind(hour, now, src, n, data.length, why, data).run();
+    await B.prepare(
+      "DELETE FROM snaps WHERE hour < ?1 AND hour NOT IN (SELECT max(hour) FROM snaps GROUP BY (hour + 7) / 24)"
+    ).bind(hour - 24 * 14).run();
+  } catch (e) { console.log("backup failed:", e && e.message); }
+}
+const VN = ms => new Date(ms + 7 * 3600e3).toISOString().replace(/:\d\d\.\d+Z$/, "").replace("T", "_").replace(":", "h");
+
 async function login(DB, request) {
   const now = Date.now();
   // chặn dò mật khẩu: quá 30 lần sai trong 15 phút thì tạm khoá đăng nhập
@@ -67,14 +95,20 @@ async function rsvp(DB, request) {
   return J({ ok: true, status });
 }
 
-export async function onRequest({ request, env, params }) {
+export async function onRequest({ request, env, params, waitUntil }) {
   const DB = env.SK_DB;
   if (!DB) return J({ error: "no_db" }, 500);
+  const kick = why => { try { waitUntil(backup(env, why)); } catch {} };
+  if (Date.now() - lastCheck > 3600e3) { lastCheck = Date.now(); kick("định kỳ"); }
   const url = new URL(request.url);
   const path = [].concat(params.path || []).join("/");
 
   if (path === "login" && request.method === "POST") return login(DB, request);
-  if (path === "rsvp" && request.method === "POST") return rsvp(DB, request);
+  if (path === "rsvp" && request.method === "POST") {
+    const r = await rsvp(DB, request);
+    if (r.status === 200) kick("khách trả lời thiệp");
+    return r;
+  }
 
   const auth = request.headers.get("authorization") || "";
   const token = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
@@ -95,7 +129,24 @@ export async function onRequest({ request, env, params }) {
     const { results } = await DB.prepare(
       "SELECT id, data, updated_at, deleted FROM docs WHERE updated_at > ? ORDER BY updated_at"
     ).bind(since).all();
+    if (!since) kick("mở sổ khách");
     return J({ now, user: sess.user, docs: results });
+  }
+
+  // danh sách bản sao lưu (không kèm dữ liệu) và tải một bản về
+  if (request.method === "GET" && path === "backups") {
+    if (!env.SK_BAK) return J({ backups: [], off: true });
+    const { results } = await env.SK_BAK.prepare("SELECT hour, ts, src, n, size, why FROM snaps ORDER BY hour DESC LIMIT 500").all();
+    return J({ now, backups: results });
+  }
+  if (request.method === "GET" && /^backup\/\d{1,9}$/.test(path)) {
+    if (!env.SK_BAK) return J({ error: "no_backup_db" }, 500);
+    const r = await env.SK_BAK.prepare("SELECT ts, data FROM snaps WHERE hour = ?").bind(Number(path.slice(7))).first();
+    if (!r) return J({ error: "not_found" }, 404);
+    return new Response(r.data, { headers: {
+      "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex",
+      "content-disposition": `attachment; filename="so-khach_${VN(r.ts)}.json"`
+    } });
   }
 
   if (path.startsWith("doc/")) {
@@ -107,6 +158,7 @@ export async function onRequest({ request, env, params }) {
         "ON CONFLICT(id) DO UPDATE SET data = '{}', deleted = 1, updated_by = excluded.updated_by, updated_at = max(docs.updated_at + 1, excluded.updated_at)"
       ).bind(id, now, sess.user).run();
       const r = await DB.prepare("SELECT updated_at FROM docs WHERE id = ?").bind(id).first();
+      kick("xoá " + id.split("/")[0]);
       return J({ ok: true, updated_at: r.updated_at });
     }
     if (request.method === "PUT" || request.method === "PATCH") {
@@ -124,6 +176,7 @@ export async function onRequest({ request, env, params }) {
           "updated_by = excluded.updated_by, updated_at = max(docs.updated_at + 1, excluded.updated_at)";
       await DB.prepare(sql).bind(id, JSON.stringify(body), now, sess.user).run();
       const r = await DB.prepare("SELECT data, updated_at FROM docs WHERE id = ?").bind(id).first();
+      kick("sửa " + id.split("/")[0]);
       return J({ ok: true, updated_at: r.updated_at, data: JSON.parse(r.data) });
     }
   }
